@@ -23,7 +23,7 @@ npm link redux-saga-controller
 ```
 
 ### Run app-example with locally linked `redux-saga-controller`
-Go to the `app-example` folder of the project there is a minimal `create-react-app` project. Available all commands provided by `react-scripts`. 
+Go to the `app-example` folder of the project there is a minimal `vite` project. Available all commands provided by `vite`. 
 
 ```sh
 cd app-example

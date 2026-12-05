@@ -14,7 +14,7 @@ const metadataConfig = {
   baseUrl: '/',
   trailingSlash: false,
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
   favicon: 'img/favicon.ico',
   organizationName: 'TECH-Rubicone',
   projectName: 'redux-saga-controller',
