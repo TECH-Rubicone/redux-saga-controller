@@ -24,7 +24,8 @@ controller.action.clearCtrl();
 
 #### controller.ts
 
-```tsx {14}
+```tsx {15}
+import { Action } from 'redux';
 import { put } from 'redux-saga/effects';
 
 // NOTE action shortcut
@@ -42,7 +43,7 @@ function * initializeSaga ({ type, payload } : Act<InitializePayload> ) {
   // ...
 }
 ```
-#### index.ts
+#### index.tsx
 
 ```jsx {9}
 import React, { useEffect } from 'react';

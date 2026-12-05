@@ -106,7 +106,7 @@ function * getSelfSaga ({ type, payload } : Act<GetSelfPayload>) {
 ```    
 
 </TabItem>
-<TabItem value="js" label="JavaScript" default>
+<TabItem value="js" label="JavaScript">
 
 ```jsx {4}
 import createController from 'redux-saga-controller';

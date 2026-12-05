@@ -14,19 +14,19 @@ npm link
 ```
 
 ### Using Linked `redux-saga-controller`
-Go to the `app-example` folder of the project. Then use linked locally package of `redux-saga-controller`.
+Go to the `app-example-ts` folder of the project. Then use linked locally package of `redux-saga-controller`.
 
 ```sh
-cd app-example
+cd app-example-ts
 npm i
 npm link redux-saga-controller
 ```
 
 ### Run app-example with locally linked `redux-saga-controller`
-Go to the `app-example` folder of the project there is a minimal `vite` project. Available all commands provided by `vite`. 
+Go to the `app-example-ts` folder of the project there is a minimal `vite` project. Available all commands provided by `vite`. 
 
 ```sh
-cd app-example
+cd app-example-ts
 npm run start
 ```
 

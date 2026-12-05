@@ -1,0 +1,198 @@
+# redux-saga-controller
+
+> A tool to simplify work with react, redux and redux-saga. One `create` call gives a piece of redux state, its action creators and a root saga. They live only while a React component which connected the controller is mounted.
+
+This file is a complete reference for AI agents which write code with `redux-saga-controller` version 2. Human documentation: https://redux-saga-controller.js.org
+
+## Requirements
+
+- react >=18, react-redux >=8, redux >=4, redux-saga 1.x
+- Install: `npm install redux-saga-controller`
+
+## Exports
+
+```ts
+import createController, {      // default export, positional form of "create"
+  create,                       // create({ prefix, actions, initial, subscriber })
+  reducer, sagas, path,         // store setup, path === 'controller'
+  extraReducers,                // handlers for foreign actions, for example HYDRATE
+  useController,                // connect + data + actions
+  useControllerData,            // only read data
+  useControllerActions,         // only actions
+  useControllerSubscribe,       // only connect
+} from 'redux-saga-controller';
+import type { Controller, ActionCreator, ActionCreators, Action, State, Subscriber } from 'redux-saga-controller';
+```
+
+## Store setup (once for an application)
+
+```js
+import { fork } from 'redux-saga/effects';
+import createSagaMiddleware from 'redux-saga';
+import { createStore, applyMiddleware, combineReducers } from 'redux';
+import { reducer, sagas, path } from 'redux-saga-controller';
+
+const saga = createSagaMiddleware();
+const store = createStore(combineReducers({ [path]: reducer }), applyMiddleware(saga));
+saga.run(function * () { yield fork(sagas); });
+export default store;
+```
+
+- The reducer MUST be mounted under the key `path`.
+- `sagas` MUST be run, otherwise sagas of controllers never start.
+
+## Controller
+
+```js
+import { create } from 'redux-saga-controller';
+import { takeEvery, put, call, select } from 'redux-saga/effects';
+
+export const controller = create({
+  prefix: 'user',                    // unique for each controller
+  actions: ['initialize', 'save'],   // array of names, or object { name: 'TYPE_SUFFIX' }
+  initial: { initialized: false, disabled: false, data: null }, // plain object
+  subscriber: function * () {        // root saga of the controller
+    yield takeEvery(controller.action.initialize.TYPE, initializeSaga);
+    yield takeEvery(controller.action.save.TYPE, saveSaga);
+  },
+});
+
+function * initializeSaga ({ type, payload }) {
+  yield put(controller.action.clearCtrl());
+  const data = yield call(getUser, payload.id);
+  yield put(controller.action.updateCtrl({ data, initialized: true }));
+}
+```
+
+Positional form: `createController(actionsObject, subscriber, initial, prefix)`. Here `actions` must be an object, an array is not accepted.
+
+What a controller has:
+
+| Member | Description |
+|:--|:--|
+| `controller.id` | `"<prefix>-state"`, key of the controller in the redux state |
+| `controller.action.<name>(payload)` | returns `{ type, payload }` |
+| `controller.action.<name>.TYPE` | `"@<prefix>-state/<name or suffix>"`, use in `takeEvery` and other effects |
+| `controller.action.updateCtrl(partial)` | shallow merge of `partial` into the controller state |
+| `controller.action.clearCtrl()` | brings the controller state back to `initial` |
+| `controller.select(state)` | selector of the controller state, returns `initial` while the controller is not connected |
+
+## Hooks
+
+```js
+const [data, actions, isConnected] = useController(controller);
+const data = useControllerData(controller);
+const actions = useControllerActions(controller);
+const isConnected = useControllerSubscribe(controller);
+```
+
+| Hook | Connects the controller | Returns |
+|:--|:--|:--|
+| `useController` | yes | `[data, actions, isConnected]` |
+| `useControllerSubscribe` | yes | `isConnected` |
+| `useControllerData` | no | `data` |
+| `useControllerActions` | no | `actions` |
+
+- "Connects" means: on mount the data is created from `initial` and `subscriber` is started, on unmount the data is removed and the saga is cancelled.
+- Actions from the hooks are already wrapped with `dispatch`. Call `actions.save(payload)`, never `dispatch(actions.save(payload))`.
+- The object of actions is stable between renders, it is safe in dependencies of `useEffect` and `useCallback`.
+
+## Component
+
+```jsx
+import React, { useEffect } from 'react';
+import { useController } from 'redux-saga-controller';
+import { controller } from './controller';
+
+export function User ({ id }) {
+  const [{ data, initialized, disabled }, { initialize, save }] = useController(controller);
+
+  useEffect(() => { initialize({ id }); }, [initialize, id]);
+
+  return initialized ? <button disabled={disabled} onClick={() => save(data)}>Save</button> : null;
+}
+```
+
+## TypeScript
+
+```ts
+import { Action } from 'redux';
+import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';
+
+interface Act<Payload> extends Action { payload: Payload }
+interface IInitial { initialized: boolean; data: { name: string } | null }
+interface IActions extends ActionCreators<IInitial> {
+  initialize: ActionCreator<{ id: number }>;
+}
+
+export const controller:Controller<IActions, IInitial> = create({
+  prefix: 'user',
+  actions: ['initialize'],
+  initial: { initialized: false, data: null },
+  subscriber: function * () {
+    yield takeEvery(controller.action.initialize.TYPE, initializeSaga);
+  },
+});
+
+function * initializeSaga ({ payload }: Act<{ id: number }>) {
+  const { initialized }: IInitial = yield select(controller.select);
+}
+```
+
+- The annotation `Controller<IActions, IInitial>` on the constant is required, because `subscriber` refers to `controller` itself.
+- `ActionCreators<IInitial>` adds types of `updateCtrl` and `clearCtrl`.
+- The `select` effect of redux-saga returns `any`, annotate the result.
+
+## Rules
+
+1. Give each controller a unique `prefix`. With `create` the default prefix is `'c'` for all controllers, so controllers without a prefix share the same state and action types.
+2. Connect one controller in one place at the same time (`useController` or `useControllerSubscribe`). In other components use `useControllerData` and `useControllerActions`.
+3. Do not write reducers for a controller. Change its state only with `updateCtrl` and `clearCtrl`.
+4. `updateCtrl` merges only the first level. To change a nested object read the actual value with `yield select(controller.select)` and pass the whole new object.
+5. Inside sagas use `yield put(controller.action.name(payload))`. Inside components use the actions from the hooks.
+6. Subscribe on actions by `controller.action.name.TYPE`. Do not build the type string by hand.
+7. Fire the first action in the component which connects the controller, or after `isConnected` is `true`. Effects of child components run before effects of the parent, so an action fired from a child on mount is lost.
+8. The state of a controller is removed on unmount. If data should live longer, connect the controller in a component which stays mounted (a layout).
+9. Do not update a controller in `finally` of a saga without `if (!(yield cancelled()))`. After unmount the saga is cancelled, `finally` still runs and `updateCtrl` writes a piece of old data back to the redux state.
+10. `initial` must be a plain object, `subscriber` must be a function, `actions` must be an array of strings or a plain object. Otherwise `create` throws.
+11. Do not read `state.controller[...]` by hand. Use `controller.select` or the hooks.
+
+## Patterns
+
+Loading and errors:
+
+```js
+function * loadSaga ({ payload }) {
+  yield put(controller.action.updateCtrl({ loading: true, error: null }));
+  try {
+    const data = yield call(getUser, payload.id);
+    yield put(controller.action.updateCtrl({ data, loading: false }));
+  } catch (error) {
+    yield put(controller.action.updateCtrl({ error: error.message, loading: false }));
+  }
+}
+```
+
+Search as you type (debounce and no old results): use `takeLatest` in `subscriber` and `yield delay(300)` before the request.
+
+Data of another controller: `const { data } = yield select(otherController.select);` It returns `initial` if the other controller is not connected.
+
+Foreign actions for all controllers (for example `HYDRATE` of next-redux-wrapper):
+
+```js
+import { extraReducers } from 'redux-saga-controller';
+
+// NOTE "state" is the whole state of the package reducer, return the new one
+extraReducers({ [HYDRATE]: (state, action) => ({ ...state, ...action.payload.controller }) });
+```
+
+## Shape of the redux state
+
+```js
+{
+  controller: {                       // the key is "path"
+    'user-state': { /* data of the controller */ },
+    '@meta': { 'user-state': { connected: true } },
+  },
+}
+```

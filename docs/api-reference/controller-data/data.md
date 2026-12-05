@@ -9,10 +9,17 @@ import TabItem from '@theme/TabItem';
 
 | Name      | Type                                           | Description                                            | Default value | Required   |
 | :---------| :--------------------------------------------  | :----------------------------------------------------- | :------------ |:-----------|
-| prefix    | `string`                                       | Prefix should be unique for each controller.           | 'c-state'     |**Optional**|
-| actions   | `Object<{[string], string}>` or `Array<string>`| List of action types which will be generated.          | -             |**Required**|
+| prefix    | `string`                                       | Prefix should be unique for each controller.           | 'c'           |**Optional**|
+| actions   | `Object<string, string>` or `Array<string>`    | List of action types which will be generated.          | -             |**Required**|
 | initial   | `object`                                       | Initial data for your redux state.                     | -             |**Required**|
 | subscriber| `function`                                     | Root watcher saga of controller.                       | -             |**Required**|
+
+:::warning
+
+`create` uses the same default prefix `'c'` for every controller, so two controllers without a prefix will share one piece of redux state.
+Set your own `prefix` as soon as you have more than one controller. `createController` generates a unique prefix when it is omitted.
+
+:::
 
 ### Example action.
 

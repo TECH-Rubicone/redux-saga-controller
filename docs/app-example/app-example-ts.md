@@ -107,9 +107,10 @@ function * getSelfSaga ({ type, payload } : Act<GetSelfPayload>) {
 }
 ```
 
-#### index.ts
+#### index.tsx
 
-```js
+```tsx
+import logo from './logo.svg';
 import { controller } from './controller';
 import React, { useEffect, useCallback} from 'react';
 import { useController } from 'redux-saga-controller';
