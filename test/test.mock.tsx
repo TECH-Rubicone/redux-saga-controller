@@ -4,7 +4,7 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import createSagaMiddleware from 'redux-saga';
 import { renderHook } from '@testing-library/react';
-import { createStore, applyMiddleware, combineReducers, compose, AnyAction } from 'redux';
+import { createStore, applyMiddleware, combineReducers, compose, UnknownAction } from 'redux';
 
 // local dependencies
 import { reducer, sagas, path } from '../src'; // Use line below
@@ -29,7 +29,7 @@ export class TestStore {
     this.dispatch({ type: `@emulate/INIT_REDUX/${Date.now()}` });
   }
 
-  dispatch = (action: AnyAction): void => {
+  dispatch = (action: UnknownAction): void => {
     // @ts-ignore
     this.state[path] = this.reducer(this.state[path], action);
   }

@@ -1,10 +1,10 @@
 
 // outsource dependencies
-import { Reducer, AnyAction } from 'redux';
+import type { Reducer, UnknownAction } from 'redux';
 
 // local dependencies
 import { PATH, ERROR, isPlainObject } from './constant';
-import { createCSDAction, removeCSDAction, clearCSDAction, updateCSDAction, updateCSDMetaAction } from './actions';
+import { type Action, createCSDAction, removeCSDAction, clearCSDAction, updateCSDAction, updateCSDMetaAction } from './actions';
 
 export const path = PATH.REDUCER;
 
@@ -25,11 +25,12 @@ export function createSelectorActualCSD<Initial> (id: string, initial: Initial) 
   return (state: GlobalState, ...args: any[]): Initial => Object.assign({}, initial, select(state)?.[id]);
 }
 const initial = { [PATH.META]: {} };
-export const reducer: Reducer = (state: State = initial, action: AnyAction) => {
-  const { type, payload } = action;
+export const reducer: Reducer = (state: State = initial, action: UnknownAction) => {
+  // NOTE redux gives unknown action, the payload shape is checked below
+  const { type, payload } = action as Action<{ id?: string, data?: Record<string, unknown> }>;
   // NOTE ability to apply very specific an bed things for example "HYDRATE"
   if (typeof extraHandlers[type] === 'function') {
-    return extraHandlers[type](state, action);
+    return extraHandlers[type](state, action as Action<unknown>);
   }
   // NOTE "id" it's required unique identifier for dynamic reducers
   const id = payload?.id;
@@ -68,7 +69,8 @@ export const reducer: Reducer = (state: State = initial, action: AnyAction) => {
 };
 
 // NOTE specific thing to handle HYDRATE action or similar for all controllers
-type ExtraHandler = { (state: State, action: AnyAction): State }
+/* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
+type ExtraHandler = { (state: State, action: Action<any>): State }
 type ExtraHandlers = { [key: string]: ExtraHandler; }
 const extraHandlers: ExtraHandlers = {};
 export const extraReducers = (handlers: ExtraHandlers) => {

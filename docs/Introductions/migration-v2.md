@@ -14,7 +14,7 @@ What changed is the environment the package expects.
 |:--------------|:-------------|:----------|
 | `react`       | `>=16.8 <19` | `>=18`    |
 | `react-redux` | `>=7 <=8`    | `>=8`     |
-| `redux`       | `>=3 <5`     | `>=4`     |
+| `redux`       | `>=3 <5`     | `>=5`     |
 | `redux-saga`  | `1.x`        | `1.x`     |
 | `node`        | `>=12`       | `>=18`    |
 
