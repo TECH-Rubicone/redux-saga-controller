@@ -6,7 +6,7 @@ This file is a complete reference for AI agents which write code with `redux-sag
 
 ## Requirements
 
-- react >=18, react-redux >=8, redux >=4, redux-saga 1.x
+- react >=18, react-redux >=8, redux >=5, redux-saga 1.x
 - Install: `npm install redux-saga-controller`
 
 ## Exports

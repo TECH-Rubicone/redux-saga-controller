@@ -24,7 +24,7 @@ Version 2 expects these packages in your project:
 |:--------------|:--------|
 | `react`       | `>=18`  |
 | `react-redux` | `>=8`   |
-| `redux`       | `>=4`   |
+| `redux`       | `>=5`   |
 | `redux-saga`  | `1.x`   |
 
 ## Quick start
