@@ -3,23 +3,22 @@
 import React from 'react';
 import { Provider } from 'react-redux';
 import createSagaMiddleware from 'redux-saga';
-import { renderHook } from '@testing-library/react-hooks';
-import { createStore, applyMiddleware, combineReducers, compose, Reducer, AnyAction } from 'redux';
+import { renderHook } from '@testing-library/react';
+import { createStore, applyMiddleware, combineReducers, compose, AnyAction } from 'redux';
 
 // local dependencies
-import { reducer, sagas, State, path } from '../src'; // Use line below
+import { reducer, sagas, path } from '../src'; // Use line below
 // NOTE Build the middleware to run our Saga
 const saga = createSagaMiddleware();
 const middleware = compose(applyMiddleware(saga));
 // NOTE explain to ts what is it ;) to avoid type errors
-type ApplicationState = { [path]: State; }
-const reducers: Reducer<ApplicationState> = combineReducers<ApplicationState>({ [path]: reducer });
+const reducers = combineReducers({ [path]: reducer });
 export const store = createStore(reducers, middleware);
 // initialize saga
 saga.run(sagas);
 // store wrapper with connected controller
 export const ReduxProvider = ({ children }: { children: any }) => <Provider store={store}> <div> { children } </div> </Provider>;
-// prepared wrapper for "@testing-library/react-hooks" with connected redux provider
+// prepared wrapper for "@testing-library/react" with connected redux provider
 export const renderHookWithRedux = (hook: any) => renderHook(hook, { wrapper: ReduxProvider });
 
 export class TestStore {

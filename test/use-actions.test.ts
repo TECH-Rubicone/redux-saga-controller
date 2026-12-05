@@ -1,6 +1,6 @@
 
 // outsource dependencies
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 
 // local dependencies
 import { useActions } from '../src/use-actions';
@@ -37,7 +37,7 @@ describe('Controller "useActions"', () => {
     Object.keys(actionsAnnotation).map((actionName, index) => {
       const action = result.current[actionName];
       const actionData = { type: '😜', index };
-      expect(mockDispatch).toBeCalledTimes(index);
+      expect(mockDispatch).toHaveBeenCalledTimes(index);
       expect(action).toBeInstanceOf(Function);
       expect(action(actionData)).toEqual(
         expect.objectContaining({
@@ -46,7 +46,7 @@ describe('Controller "useActions"', () => {
           payload: actionData,
         })
       );
-      expect(mockDispatch).toBeCalledTimes(index + 1);
+      expect(mockDispatch).toHaveBeenCalledTimes(index + 1);
     });
   });
 });
