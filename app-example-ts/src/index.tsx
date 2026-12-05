@@ -1,11 +1,9 @@
 
-// outsource dependencies
 import { Provider } from 'react-redux';
 import ReactDOM from 'react-dom/client';
 import React, { useEffect, useCallback} from 'react';
 import { useController } from 'redux-saga-controller';
 
-// local dependencies
 import './index.css';
 import store from './store';
 import logo from './logo.svg';

@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import type { UnknownAction } from 'redux';
 
-// local dependencies
 import { PREFIX } from './constant';
 
 export interface Action<Payload> extends UnknownAction{

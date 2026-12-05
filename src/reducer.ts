@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import type { Reducer, UnknownAction } from 'redux';
 
-// local dependencies
 import { PATH, ERROR, isPlainObject } from './constant';
 import { type Action, createCSDAction, removeCSDAction, clearCSDAction, updateCSDAction, updateCSDMetaAction } from './actions';
 

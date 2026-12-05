@@ -1,11 +1,9 @@
-// outsource dependencies
 import clsx from 'clsx';
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
-// local dependencies
 import Homepage from '../components/homepage';
 
 // styles

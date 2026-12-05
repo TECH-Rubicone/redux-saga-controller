@@ -1,9 +1,7 @@
 
-// outsource dependencies
 import swc from '@rollup/plugin-swc';
 import nodeResolve from '@rollup/plugin-node-resolve';
 
-// local dependencies
 import pkg from './package.json' with { type: 'json' };
 
 // configure

@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { Task } from 'redux-saga';
 
-// local dependencies
 import { Subscriber } from './saga';
 import { Selector, createSelectorActualCSD } from './reducer';
 import { createClearCtrl, createUpdateCtrl, createAction } from './actions';

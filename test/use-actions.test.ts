@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { renderHook } from '@testing-library/react';
 
-// local dependencies
 import { useActions } from '../src/use-actions';
 import { Controller, prepareController } from '../src';
 
