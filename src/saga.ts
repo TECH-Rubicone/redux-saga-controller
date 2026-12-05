@@ -15,7 +15,7 @@ export function * subscribeSaga<Actions, Initial> ({
   if (getControllerChannel(controller)) {
     // NOTE no throwing error to avoid breakdown
     const error = new Error(ERROR.SAGA_SUBSCRIBE_DUPLICATION(id));
-    console.error && console.error(error);
+    console.error(error);
     // NOTE unsubscribe channel in order to store last of them
     yield call(unsubscribeSaga, unsubscribeAction(controller));
   }

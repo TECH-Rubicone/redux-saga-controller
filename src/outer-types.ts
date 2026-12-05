@@ -1,11 +1,11 @@
 
 // local dependencies
-import { Action } from './actions';
+import type { Action } from './actions';
 
-export { Action };
-export { State } from './reducer';
-export { Subscriber } from './saga';
-export { Controller } from './prepare';
+export type { Action };
+export type { State } from './reducer';
+export type { Subscriber } from './saga';
+export type { Controller } from './prepare';
 /**************************************
  *              TYPING
  **************************************/

@@ -1,7 +1,7 @@
 
 // outsource dependencies
 import { useSelector } from 'react-redux';
-import { renderHook, act } from '@testing-library/react-hooks';
+import { renderHook, act } from '@testing-library/react';
 
 // local dependencies
 import { SECRET, forceCast } from '../src/constant';
@@ -33,16 +33,16 @@ describe('Controller "useSubscribe"', () => {
   it('should create/remove CSD store', () => {
     const { unmount } = renderHook(() => useReducerSubscribe(ctrl));
 
-    expect(mockDispatch).toBeCalledTimes(1);
-    expect(mockDispatch).toBeCalledWith(createCSDAction({ id: ctrl.id, data: ctrl[SECRET].initial }));
+    expect(mockDispatch).toHaveBeenCalledTimes(1);
+    expect(mockDispatch).toHaveBeenCalledWith(createCSDAction({ id: ctrl.id, data: ctrl[SECRET].initial }));
 
     act(() => {
       mockDispatch.mockClear();
       unmount();
     });
 
-    expect(mockDispatch).toBeCalledTimes(1);
-    expect(mockDispatch).toBeCalledWith(removeCSDAction({ id: ctrl.id }));
+    expect(mockDispatch).toHaveBeenCalledTimes(1);
+    expect(mockDispatch).toHaveBeenCalledWith(removeCSDAction({ id: ctrl.id }));
   });
 
   it('should subscribe/unsubscribe CSD sagas', () => {
@@ -51,11 +51,11 @@ describe('Controller "useSubscribe"', () => {
     mockedUseSelector.mockClear();
     const { unmount } = renderHook(() => useSubscribe(ctrl));
 
-    expect(mockDispatch).toBeCalledTimes(2);
+    expect(mockDispatch).toHaveBeenCalledTimes(2);
     // NOTE first from "useReducerSubscribe"
     expect(mockDispatch.mock.calls[1][0]).toEqual(subscribeAction(ctrl));
 
-    expect(useSelector).toBeCalledTimes(1);
+    expect(useSelector).toHaveBeenCalledTimes(1);
     // // NOTE compare bind functions
     expect(String(mockedUseSelector.mock.calls[0][0])).toEqual(String(createSelectorIsConnected(ctrl.id)));
 
@@ -65,7 +65,7 @@ describe('Controller "useSubscribe"', () => {
       unmount();
     });
 
-    expect(mockDispatch).toBeCalledTimes(2);
+    expect(mockDispatch).toHaveBeenCalledTimes(2);
     // NOTE first from "useReducerSubscribe"
     expect(mockDispatch.mock.calls[0][0]).toEqual(removeCSDAction({ id: ctrl.id }));
     expect(mockDispatch.mock.calls[1][0]).toEqual(unsubscribeAction(ctrl));

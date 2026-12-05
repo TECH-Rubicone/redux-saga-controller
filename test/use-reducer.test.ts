@@ -1,6 +1,6 @@
 
 // outsource dependencies
-import { act } from '@testing-library/react-hooks';
+import { act } from '@testing-library/react';
 
 // local dependencies
 import { SECRET } from '../src/constant';

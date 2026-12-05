@@ -1,0 +1,286 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript"
+  ],
+  "ignorePatterns": [
+    "test/**",
+    "lib/**",
+    "es/**",
+    "types/**",
+    "dist/**",
+    "coverage/**"
+  ],
+  "rules": {
+    "no-underscore-dangle": [
+      "warn",
+      {
+        "allow": [
+          "_channel",
+          "_object",
+          "_number",
+          "_instance",
+          "__REDUX_DEVTOOLS_EXTENSION_COMPOSE__"
+        ]
+      }
+    ],
+    "typescript/explicit-module-boundary-types": "off",
+    "no-use-before-define": "off",
+    "curly": [
+      "warn",
+      "all"
+    ],
+    "eqeqeq": [
+      "warn",
+      "smart"
+    ],
+    "radix": [
+      "warn",
+      "as-needed"
+    ],
+    "no-console": [
+      "warn",
+      {
+        "allow": [
+          "error",
+          "warn",
+          "info"
+        ]
+      }
+    ],
+    "no-fallthrough": [
+      "warn",
+      {
+        "commentPattern": "no-break"
+      }
+    ],
+    "no-extend-native": [
+      "warn",
+      {
+        "exceptions": [
+          "Error",
+          "Array"
+        ]
+      }
+    ],
+    "no-restricted-globals": [
+      "warn",
+      {
+        "name": "event",
+        "message": "Use local parameter instead."
+      }
+    ],
+    "no-useless-computed-key": [
+      "warn"
+    ],
+    "no-unneeded-ternary": [
+      "warn",
+      {
+        "defaultAssignment": true
+      }
+    ],
+    "no-unsafe-negation": [
+      "warn"
+    ],
+    "no-unused-vars": [
+      "warn",
+      {
+        "vars": "local",
+        "args": "none",
+        "ignoreRestSiblings": true,
+        "varsIgnorePattern": "[iI]gnored"
+      }
+    ],
+    "prefer-const": [
+      "warn",
+      {
+        "ignoreReadBeforeAssign": true,
+        "destructuring": "all"
+      }
+    ],
+    "default-case": [
+      "warn"
+    ],
+    "prefer-spread": [
+      "warn"
+    ],
+    "no-else-return": [
+      "warn"
+    ],
+    "prefer-template": [
+      "warn"
+    ],
+    "no-multi-assign": [
+      "warn"
+    ],
+    "constructor-super": [
+      "warn"
+    ],
+    "no-useless-escape": [
+      "warn"
+    ],
+    "max-depth": [
+      "warn",
+      {
+        "max": 5
+      }
+    ],
+    "max-params": [
+      "warn",
+      {
+        "max": 4
+      }
+    ],
+    "class-methods-use-this": [
+      "warn",
+      {
+        "exceptMethods": [
+          "render"
+        ]
+      }
+    ],
+    "valid-typeof": [
+      "error",
+      {
+        "requireStringLiterals": true
+      }
+    ],
+    "symbol-description": [
+      "error"
+    ],
+    "no-unused-labels": [
+      "error"
+    ],
+    "no-undefined": [
+      "error"
+    ],
+    "require-yield": [
+      "error"
+    ],
+    "unicode-bom": [
+      "error"
+    ],
+    "no-implied-eval": [
+      "error"
+    ],
+    "no-lone-blocks": [
+      "error"
+    ],
+    "no-iterator": [
+      "error"
+    ],
+    "no-labels": [
+      "error"
+    ],
+    "no-with": [
+      "warn"
+    ],
+    "yoda": [
+      "error"
+    ],
+    "no-new": [
+      "error"
+    ],
+    "no-empty": [
+      "error"
+    ],
+    "no-bitwise": [
+      "error"
+    ],
+    "no-new-func": [
+      "error"
+    ],
+    "no-unreachable": [
+      "error"
+    ],
+    "no-throw-literal": [
+      "error"
+    ],
+    "no-useless-rename": [
+      "error"
+    ],
+    "no-loop-func": [
+      "error"
+    ],
+    "no-multi-str": [
+      "error"
+    ],
+    "no-new-wrappers": [
+      "error"
+    ],
+    "no-sequences": [
+      "error"
+    ],
+    "no-useless-concat": [
+      "error"
+    ],
+    "no-var": [
+      "error"
+    ],
+    "no-proto": [
+      "error"
+    ],
+    "no-useless-call": [
+      "error"
+    ],
+    "block-scoped-var": [
+      "error"
+    ],
+    "no-useless-constructor": "off",
+    "max-nested-callbacks": [
+      "error",
+      {
+        "max": 4
+      }
+    ],
+    "no-duplicate-imports": [
+      "error",
+      {
+        "includeExports": true
+      }
+    ],
+    "func-style": [
+      "error",
+      "declaration",
+      {
+        "allowArrowFunctions": true
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          "import1",
+          "import2"
+        ],
+        "patterns": [
+          "import1/private/*",
+          "import2/*",
+          "!import2/good"
+        ]
+      }
+    ],
+    "no-prototype-builtins": [
+      "off"
+    ],
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "no-unused-expressions": "error",
+    "typescript/triple-slash-reference": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "no-array-constructor": "error"
+  }
+}

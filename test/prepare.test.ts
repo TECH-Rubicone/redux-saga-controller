@@ -2,7 +2,7 @@
 // outsource dependencies
 
 // local dependencies
-import { prepareController, Subscriber } from '../src';
+import { Controller, prepareController, Subscriber } from '../src';
 import { ERROR, SECRET, forceCast } from '../src/constant';
 
 // configure
@@ -24,17 +24,10 @@ const asFnShape = {
 };
 // @ts-ignore
 Object.keys(actionsInfo).map(prop => asFnShape[prop as const] = expect.any(Function));
-const asObjShape = {};
-// @ts-ignore
-Object.keys(actionsInfo).map(prop => asObjShape[prop as const] = expect.objectContaining({
-// @ts-ignore
-  TYPE: expect.stringContaining(actionsInfo[prop]),
-  toString: expect.any(Function),
-}));
 const schemaShape = {
   select: expect.any(Function),
   id: expect.stringContaining(prefix),
-  action: expect.objectContaining(asObjShape),
+  action: expect.objectContaining(asFnShape),
   [SECRET]: expect.objectContaining({
     initial,
     subscriber,
@@ -74,12 +67,12 @@ describe('Controller preparing', () => {
   });
 
   it('action creators "type"', () => {
-    const testCtrl = prepareController(actionsInfo, subscriber, initial);
-    expect(testCtrl).toEqual(
-      expect.objectContaining({
-        action: expect.objectContaining(asObjShape),
-      })
-    );
+    const testCtrl: Controller = prepareController(actionsInfo, subscriber, initial);
+    // NOTE action creators are functions, "objectContaining" matches plain objects only
+    for (const [name, type] of Object.entries(actionsInfo)) {
+      expect(testCtrl.action[name].TYPE).toContain(type);
+      expect(String(testCtrl.action[name])).toEqual(testCtrl.action[name].TYPE);
+    }
   });
 
   it('should match schema', () => {

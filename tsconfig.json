@@ -1,19 +1,20 @@
 {
   "compilerOptions": {
     "strict": true,
+    "isolatedModules": true,
     "module": "esnext",
     "target": "es6",
     "jsx": "react",
     "declarationDir": "./types",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "sourceMap": true,
     "outDir": "dist",
+    "rootDir": "./src",
     "esModuleInterop": true,
-    "baseUrl": "./",
     "skipLibCheck": true,
     "noEmitOnError": true,
     "declaration": true
   },
-  "include": ["src", "rollup.config.ts"],
+  "include": ["src"],
   "exclude": ["node_modules", "lib", "test", "es"]
 }
