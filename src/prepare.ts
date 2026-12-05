@@ -6,15 +6,13 @@ import { Selector, createSelectorActualCSD } from './reducer';
 import { createClearCtrl, createUpdateCtrl, createAction } from './actions';
 import { ERROR, SECRET, forceCast, hash, isSubscriber, isPlainObject } from './constant';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type ActAnnotation= Partial<any>;
+type ActAnnotation= Record<string, unknown>;
 type PrivateData<Initial> = {
   channel?: Task;
   initial: Initial;
   subscriber: Subscriber;  // *^ ...implicitly call...  Subscriber,
 };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type Controller<Actions = any, Initial = any> = {
+export type Controller<Actions = unknown, Initial = unknown> = {
   id: string,
   action: Actions,
   select: Selector<Initial>,

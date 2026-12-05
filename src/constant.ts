@@ -17,8 +17,7 @@ export const hash = (): string => [rand(), rand(), rand(), ++counter].join('');
 /**************************************
  * lets fuck TS using bloody hacks :)
  **************************************/
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function forceCast<T> (any: any): T { return any; }
+export function forceCast<T> (value: unknown): T { return value as T; }
 
 /**************************************
  *          CONSTANTS

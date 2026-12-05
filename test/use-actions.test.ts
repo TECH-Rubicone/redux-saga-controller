@@ -2,7 +2,7 @@
 import { renderHook } from '@testing-library/react';
 
 import { useActions } from '../src/use-actions';
-import { Controller, prepareController } from '../src';
+import { Controller, ActionCreator, prepareController } from '../src';
 
 // configure
 const mockDispatch = jest.fn().mockImplementation(a => a);
@@ -12,7 +12,7 @@ const actionsAnnotation = {
   test1: 'jest-test-reducer-action-1',
   test2: 'jest-test-reducer-action-2',
 };
-const ctrl: Controller = prepareController(
+const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
   actionsAnnotation,
   function * subscriber () { /* NOTE do nothing */ },
   { test: true },
