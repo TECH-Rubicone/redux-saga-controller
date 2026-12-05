@@ -2,7 +2,7 @@
 
 > A tool to simplify work with react, redux and redux-saga. One `create` call gives a piece of redux state, its action creators and a root saga. They live only while a React component which connected the controller is mounted.
 
-Version 2 requires react >=18, react-redux >=8, redux >=5 and redux-saga 1.x.
+Version 2 requires react >=18, react-redux >=9, redux >=5 and redux-saga 1.x.
 
 ## For AI agents
 
