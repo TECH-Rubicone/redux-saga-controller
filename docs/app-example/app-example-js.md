@@ -9,7 +9,7 @@ More information about **controller data** check [`here`](/docs/api-reference/co
 
 :::
 
-<iframe width="100%" height="500" src="https://codesandbox.io/embed/app-example-ts-tyvv5?fontsize=14&theme=dark&view=editor"
+<iframe width="100%" height="500" src="https://codesandbox.io/embed/app-example-js-egbtz?fontsize=14&theme=dark&view=editor"
 title="app-example-js"
 allow="accelerometer; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; xr-spatial-tracking"
 sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"></iframe>
@@ -80,9 +80,10 @@ function * getSelfSaga ({ type, payload }) {
 
 ```
 
-#### index.js
+#### index.jsx
 
-```js
+```jsx
+import logo from './logo.svg';
 import { controller } from './controller';
 import { useController } from 'redux-saga-controller';
 import React, { useCallback, useEffect } from 'react';

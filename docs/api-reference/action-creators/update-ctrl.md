@@ -23,6 +23,7 @@ controller.action.updateCtrl({ test: 'test' });
 #### controller.ts
 
 ```ts
+import { Action } from 'redux';
 import { put } from 'redux-saga/effects';
 
 // NOTE action shortcut
@@ -36,13 +37,13 @@ interface InitializePayload {
 
 function * initializeSaga ({ type, payload } : Act<InitializePayload>) {
   // highlight-next-line
-  yield put(controller.action.updateCtrl({ test: 'test' } }));
+  yield put(controller.action.updateCtrl({ test: 'test' }));
   // ...
 }
 ```
-#### index.ts
+#### index.tsx
 
-```jsx {8}
+```tsx {8}
 import logo from './logo.svg';
 import { controller } from './controller';
 import React, { useCallback } from 'react';
@@ -50,9 +51,9 @@ import { useController } from 'redux-saga-controller';
 
 function User () {
   const [{ disabled }, { updateCtrl }, isControllerSubscribed] = useController(controller);
-  const handleUpdateData = useCallback(() => updateCtrl({ test: 'test' } }), [updateCtrl]);
-  
-  <button className="btn" disabled={disabled} onClick={handleUpdateData}>
+  const handleUpdateData = useCallback(() => updateCtrl({ test: 'test' }), [updateCtrl]);
+
+  return <button className="btn" disabled={disabled} onClick={handleUpdateData}>
     { disabled ? <img src={logo} className="logo" alt="logo" /> : <span> UPDATE </span> }
   </button>
 }
@@ -67,7 +68,7 @@ function User () {
 import { put } from 'redux-saga/effects';
 
 function * initializeSaga ({ type, payload }) {
-  yield put(controller.action.updateCtrl({ test: 'test' } }));
+  yield put(controller.action.updateCtrl({ test: 'test' }));
   // ...
 }
 ```
@@ -82,8 +83,8 @@ import { useController } from 'redux-saga-controller';
 
 function User () {
   const [{ disabled }, { updateCtrl }, isControllerSubscribed] = useController(controller);
-  const handleUpdateData = useCallback(() => updateCtrl({ test: 'test' } }), [updateCtrl]);
-  
+  const handleUpdateData = useCallback(() => updateCtrl({ test: 'test' }), [updateCtrl]);
+
   return <button className="btn" disabled={disabled} onClick={handleUpdateData}>
     { disabled ? <img src={logo} className="logo" alt="logo" /> : <span> UPDATE </span> }
   </button>

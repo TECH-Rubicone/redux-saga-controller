@@ -9,9 +9,11 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-`useControllerSubscribe` - hook to get  information about controller outside of  component  where controller is subscribed.
+`useControllerSubscribe` - hook to connect the controller without getting its data or actions. It subscribes the saga and the state of the controller while the component is mounted and returns `true` when the controller is connected.
 
-::: 
+**IMPORTANT** It is the same subscription as `useController` does, so use only one of them for one controller at the same time.
+
+:::
 
 <Tabs defaultValue="ts">
 
@@ -34,4 +36,21 @@ const isControllerConnected = useControllerSubscribe(controller);
 
 </TabItem>
 </Tabs>
+
+## Example
+
+```jsx
+import React from 'react';
+import { controller } from './current-user-controller';
+import { useControllerSubscribe } from 'redux-saga-controller';
+
+export function Layout ({ children }) {
+  // NOTE the controller lives while the layout is mounted
+  const isControllerConnected = useControllerSubscribe(controller);
+
+  return isControllerConnected ? <main>{children}</main> : null;
+}
+```
+
+See the full example in [Keep data between pages](/docs/recipes/keep-data-between-pages).
 

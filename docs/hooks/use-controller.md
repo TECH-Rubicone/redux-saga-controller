@@ -9,9 +9,9 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-`useController` - hook to initialize you controller.
+`useController` - hook to initialize your controller. It connects the controller state and saga while the component is mounted and returns everything at once.
 
-**IMPORTANT** `useController` can be subscribed not more than ones in the same time.
+**IMPORTANT** One controller can be subscribed only once at the same time. To reach the same controller from other components use `useControllerData` and `useControllerActions`.
 
 :::
 
@@ -34,4 +34,34 @@ const [state, actions, isControllerConnected] = useController(controller);
 ```
 </TabItem>
 </Tabs>
+
+| Value                   | Description                                                        |
+|:------------------------|:-------------------------------------------------------------------|
+| `state`                 | Actual data of the controller from the redux state.                |
+| `actions`               | Action creators of the controller already wrapped with `dispatch`. |
+| `isControllerConnected` | `true` when the saga of the controller is subscribed.              |
+
+## Example
+
+```jsx
+import React, { useEffect } from 'react';
+import { controller } from './controller';
+import { useController } from 'redux-saga-controller';
+
+export function User ({ id }) {
+  const [{ data, initialized }, { initialize }, isControllerConnected] = useController(controller);
+
+  useEffect(() => { initialize({ id }); }, [initialize, id]);
+
+  return initialized ? <h1>{data.name}</h1> : null;
+}
+```
+
+```mermaid
+flowchart LR
+  M["Component is mounted"] --> C["Data is created from initial"] --> S["Saga is started"] --> T["isControllerConnected is true"]
+  U["Component is unmounted"] --> R["Data is removed"] --> X["Saga is cancelled"]
+```
+
+More about it in [How it works](/docs/Introductions/how-it-works).
 

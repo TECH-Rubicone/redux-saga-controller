@@ -9,9 +9,9 @@ import TabItem from '@theme/TabItem';
 
 |Name   | Type            | Description                                                                | Default value | 
 |:------| :-------------- | :------------------------------------------------------------------------- | :------------ | 
-|id     | `string`        | The id value will be equal to the prefix. Readonly.                        |'c-state'      |   
-|actions| `object`        | Return the `object` with default action creators and your action creators. | -             |    
-|select | `function`      | Method to get state of a particular controller.                            | -             |
+|id     | `string`        | Key of the controller in the redux state, built as `<prefix>-state`. Readonly. |'c-state'  |
+|action | `object`        | The `object` with default action creators (`updateCtrl`, `clearCtrl`) and your action creators. | - |
+|select | `function`      | Selector to get state of a particular controller.                          | -             |
 
 ### How select works 
 
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 <TabItem value="ts" label="TypeScript">
 
 ```ts
-controller.select(state: ReduxState): Partial<ReduxState>
+controller.select(state: ReduxState): IInitial
 ```
 
 </TabItem>
@@ -34,19 +34,25 @@ controller.select(store.getState())
 
 ### Action types
 
+Each action creator has a `TYPE` property built as `@<prefix>-state/<type>`. Use it to subscribe on the action within sagas.
+
 <Tabs defaultValue="ts">
 <TabItem value="ts" label="TypeScript">
 
-```tsx title="ts" {11}
-import { Controller, create } from 'redux-saga-controller';
+```tsx title="ts" {15}
+import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';
 
 interface IInitial {
   initialized: boolean;
   disabled: boolean;
   data: UserData | null
 }
+interface IActions extends ActionCreators<IInitial> {
+  initialize: ActionCreator<InitializePayload>;
+  getSelf: ActionCreator<GetSelfPayload>;
+}
 
-export const controller:Controller<IInitial> = create({
+export const controller:Controller<IActions, IInitial> = create({
   prefix: 'testController',
   actions: ['initialize', 'getSelf'], // TYPE: "@testController-state/initialize" TYPE: "@testController-state/getSelf"
   initial: {
@@ -63,16 +69,20 @@ export const controller:Controller<IInitial> = create({
 });
 ```
 
-```tsx title="ts" {11,12,13,14}
-import { Controller, create } from 'redux-saga-controller';
+```tsx title="ts" {15,16,17,18}
+import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';
 
 interface IInitial {
   initialized: boolean;
   disabled: boolean;
   data: UserData | null
 }
+interface IActions extends ActionCreators<IInitial> {
+  initialize: ActionCreator<InitializePayload>;
+  getSelf: ActionCreator<GetSelfPayload>;
+}
 
-export const controller:Controller<IInitial> = create({
+export const controller:Controller<IActions, IInitial> = create({
   prefix: 'defaultPrefix',
   actions: {
     initialize: 'INITIALIZE', // TYPE: "@defaultPrefix-state/INITIALIZE"

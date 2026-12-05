@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-Selector function to get data from reducer.
+Selector function to get data of the controller from the redux state. Until the controller is connected it returns the `initial` data.
 
 :::
 
@@ -18,7 +18,8 @@ Selector function to get data from reducer.
 
 #### controller.ts
 
-```ts 
+```ts
+import { Action } from 'redux';
 import { select } from 'redux-saga/effects';
 
 // NOTE action shortcut
@@ -41,13 +42,13 @@ function * initializeSaga ({ type, payload } : Act<InitializePayload>) {
   // ...
 }
 ```
-#### index.ts
+#### index.tsx
 
-```jsx {5}
+```tsx {5}
 import { controller } from './controller';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
-function  User() {
+function User () {
   const { initialized } = useSelector(controller.select);
   // ...
 }
@@ -71,9 +72,9 @@ function * getSelfSaga() {
 
 ```jsx {5}
 import { controller } from './controller';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
-function  User() {
+function User () {
   const { initialized } = useSelector(controller.select);
   // ...
 }
