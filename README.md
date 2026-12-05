@@ -23,7 +23,7 @@ Version 2 expects these packages in your project:
 | Package       | Version |
 |:--------------|:--------|
 | `react`       | `>=18`  |
-| `react-redux` | `>=8`   |
+| `react-redux` | `>=9`   |
 | `redux`       | `>=5`   |
 | `redux-saga`  | `1.x`   |
 

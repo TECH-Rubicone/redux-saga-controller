@@ -13,7 +13,7 @@ What changed is the environment the package expects.
 | Package       | Version 1    | Version 2 |
 |:--------------|:-------------|:----------|
 | `react`       | `>=16.8 <19` | `>=18`    |
-| `react-redux` | `>=7 <=8`    | `>=8`     |
+| `react-redux` | `>=7 <=8`    | `>=9`     |
 | `redux`       | `>=3 <5`     | `>=5`     |
 | `redux-saga`  | `1.x`        | `1.x`     |
 | `node`        | `>=12`       | `>=18`    |
