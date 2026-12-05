@@ -3,7 +3,7 @@
 import { TestStore } from './test.mock';
 import { ERROR } from '../src/constant';
 import { forceCast } from '../src/constant';
-import { Controller, prepareController, reducer, path } from '../src';
+import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
 import { createSelectorIsConnected, extraReducers } from '../src/reducer';
 import { createCSDAction, removeCSDAction, updateCSDAction, clearCSDAction, updateCSDMetaAction } from '../src/actions';
 
@@ -12,7 +12,7 @@ const prefix = 'test';
 const initial = { test: true };
 function * subscriber () { /* NOTE do nothing */ }
 const actionsInfo = { test: 'jest-test-reducer-action' };
-const ctrl: Controller = prepareController(
+const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
   actionsInfo,
   subscriber,
   initial,

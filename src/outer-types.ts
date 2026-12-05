@@ -18,6 +18,6 @@ export interface ActionCreator<Payload> {
 export interface ActionCreators<Initial> {
   updateCtrl: ActionCreator<Partial<Initial>>;
   clearCtrl: ActionCreator<undefined>;
-  /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
-  [key: string]: ActionCreator<any>;
+  // NOTE the widest action creator, each "ActionCreator<Payload>" fits it
+  [key: string]: { (payload?: never): Action<unknown>; toString(): string; TYPE: string; };
 }

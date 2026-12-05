@@ -19,8 +19,7 @@ export const createSelectorIsConnected = (id: string) => (
   state: GlobalState
 ): boolean => Boolean(selectMeta(state)?.[id]?.connected);
 export function createSelectorActualCSD<Initial> (id: string, initial: Initial) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any
-  return (state: GlobalState, ...args: any[]): Initial => Object.assign({}, initial, select(state)?.[id]);
+  return (state: GlobalState, ...args: unknown[]): Initial => Object.assign({}, initial, select(state)?.[id]);
 }
 const initial = { [PATH.META]: {} };
 export const reducer: Reducer = (state: State = initial, action: UnknownAction) => {
@@ -67,8 +66,7 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
 };
 
 // NOTE specific thing to handle HYDRATE action or similar for all controllers
-/* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
-type ExtraHandler = { (state: State, action: Action<any>): State }
+type ExtraHandler = { (state: State, action: Action<unknown>): State }
 type ExtraHandlers = { [key: string]: ExtraHandler; }
 const extraHandlers: ExtraHandlers = {};
 export const extraReducers = (handlers: ExtraHandlers) => {

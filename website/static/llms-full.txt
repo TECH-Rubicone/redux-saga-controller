@@ -186,6 +186,8 @@ import { extraReducers } from 'redux-saga-controller';
 extraReducers({ [HYDRATE]: (state, action) => ({ ...state, ...action.payload.controller }) });
 ```
 
+In TypeScript `action.payload` is `unknown` there, cast it: `(action.payload as { controller: State }).controller`.
+
 ## Shape of the redux state
 
 ```js

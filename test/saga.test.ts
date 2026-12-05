@@ -3,12 +3,12 @@ import { testSaga } from 'redux-saga-test-plan';
 import { createMockTask } from '@redux-saga/testing-utils';
 
 import { SECRET } from '../src/constant';
-import { Controller, prepareController } from '../src';
+import { Controller, ActionCreator, prepareController } from '../src';
 import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';
 import { subscribeAction, unsubscribeAction, updateCSDMetaAction } from '../src/actions';
 
 // configure
-const ctrl: Controller = prepareController(
+const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
   { test: 'jest-test-reducer-action' },
   function * subscriber () { /* NOTE do nothing */ },
   { test: true },

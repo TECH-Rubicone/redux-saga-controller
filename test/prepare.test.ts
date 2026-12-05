@@ -1,6 +1,6 @@
 
 
-import { Controller, prepareController, Subscriber } from '../src';
+import { Controller, ActionCreator, prepareController, Subscriber } from '../src';
 import { ERROR, SECRET, forceCast } from '../src/constant';
 
 // configure
@@ -65,7 +65,7 @@ describe('Controller preparing', () => {
   });
 
   it('action creators "type"', () => {
-    const testCtrl: Controller = prepareController(actionsInfo, subscriber, initial);
+    const testCtrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(actionsInfo, subscriber, initial);
     // NOTE action creators are functions, "objectContaining" matches plain objects only
     for (const [name, type] of Object.entries(actionsInfo)) {
       expect(testCtrl.action[name].TYPE).toContain(type);

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { renderHook, act } from '@testing-library/react';
 
 import { SECRET, forceCast } from '../src/constant';
-import { Controller, prepareController } from '../src';
+import { Controller, ActionCreator, prepareController } from '../src';
 import { createSelectorIsConnected } from '../src/reducer';
 import { useSubscribe, useReducerSubscribe } from '../src/use-subscribe';
 import { createCSDAction, removeCSDAction, subscribeAction, unsubscribeAction } from '../src/actions';
@@ -15,7 +15,7 @@ jest.mock('react-redux', () => ({
   useDispatch: () => mockDispatch,
   useSelector: jest.fn(),
 }));
-const ctrl: Controller = prepareController(
+const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
   { test: 'jest-test-reducer-action' },
   function * subscriber () { /* NOTE do nothing */ },
   { test: true },

@@ -3,11 +3,11 @@ import { act } from '@testing-library/react';
 
 import { SECRET } from '../src/constant';
 import { useReducer } from '../src/use-reducer';
-import { Controller, prepareController } from '../src';
+import { Controller, ActionCreator, prepareController } from '../src';
 import { store, renderHookWithRedux } from './test.mock';
 
 // configure
-const ctrl: Controller = prepareController(
+const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
   { test: 'jest-test-reducer-action' },
   function * subscriber () { /* NOTE do nothing */ },
   { test: true },
