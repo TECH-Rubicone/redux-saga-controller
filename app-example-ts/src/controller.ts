@@ -1,5 +1,4 @@
 
-// outsource dependencies
 import { Action } from 'redux';
 import { takeEvery, put, select, delay } from 'redux-saga/effects';
 import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';

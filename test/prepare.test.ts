@@ -1,7 +1,5 @@
 
-// outsource dependencies
 
-// local dependencies
 import { Controller, prepareController, Subscriber } from '../src';
 import { ERROR, SECRET, forceCast } from '../src/constant';
 

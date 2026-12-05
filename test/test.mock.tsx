@@ -1,12 +1,10 @@
 
-// outsource dependencies
 import React from 'react';
 import { Provider } from 'react-redux';
 import createSagaMiddleware from 'redux-saga';
 import { renderHook } from '@testing-library/react';
 import { createStore, applyMiddleware, combineReducers, compose, UnknownAction } from 'redux';
 
-// local dependencies
 import { reducer, sagas, path } from '../src'; // Use line below
 // NOTE Build the middleware to run our Saga
 const saga = createSagaMiddleware();

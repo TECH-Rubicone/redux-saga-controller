@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { takeEvery, put, select, delay } from 'redux-saga/effects';
 
-// local dependencies
 import { create } from 'redux-saga-controller';
 // import prepareController from 'redux-saga-controller';
 

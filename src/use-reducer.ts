@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { useSelector, shallowEqual } from 'react-redux';
 
-// local dependencies
 import { createSelectorActualCSD } from './reducer';
 import { Controller, getControllerInitialState } from './prepare';
 

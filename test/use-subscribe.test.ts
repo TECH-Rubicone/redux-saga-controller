@@ -1,9 +1,7 @@
 
-// outsource dependencies
 import { useSelector } from 'react-redux';
 import { renderHook, act } from '@testing-library/react';
 
-// local dependencies
 import { SECRET, forceCast } from '../src/constant';
 import { Controller, prepareController } from '../src';
 import { createSelectorIsConnected } from '../src/reducer';

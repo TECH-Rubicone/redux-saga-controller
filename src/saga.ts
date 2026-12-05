@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { fork, takeEvery, cancel, put, call } from 'redux-saga/effects';
 
-// local dependencies
 import { ERROR, SECRET, forceCast } from './constant';
 import { updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
 import { Controller, getControllerSubscriber, getControllerChannel } from './prepare';

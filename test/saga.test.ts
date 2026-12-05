@@ -1,9 +1,7 @@
 
-// outsource dependencies
 import { testSaga } from 'redux-saga-test-plan';
 import { createMockTask } from '@redux-saga/testing-utils';
 
-// local dependencies
 import { SECRET } from '../src/constant';
 import { Controller, prepareController } from '../src';
 import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';

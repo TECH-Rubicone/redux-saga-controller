@@ -1,9 +1,7 @@
 
-// outsource dependencies
 import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 
-// local dependencies
 import { forceCast } from './constant';
 import { Controller } from './prepare';
 

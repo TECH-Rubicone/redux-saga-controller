@@ -39,7 +39,6 @@ For the documentation: `cd website && npm run build`. The build should pass with
 
 - Two spaces, single quotes, semicolons.
 - Generators are written as `function * name () {}`.
-- Imports are split by the comments `// outsource dependencies` and `// local dependencies`.
 - Explanations in code start with `// NOTE`.
 - Do not delete or rewrite existing comments, even commented out code. Change a comment only when the code under it was changed and the comment became wrong.
 

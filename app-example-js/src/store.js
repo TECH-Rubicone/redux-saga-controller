@@ -1,5 +1,4 @@
 
-// outsource dependencies
 import { fork } from 'redux-saga/effects';
 import createSagaMiddleware from 'redux-saga';
 import { createStore, applyMiddleware, combineReducers, compose } from 'redux';

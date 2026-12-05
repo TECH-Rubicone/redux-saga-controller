@@ -1,9 +1,7 @@
 
-// outsource dependencies
 import { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-// local dependencies
 import { createSelectorIsConnected } from './reducer';
 import { Controller, getControllerInitialState } from './prepare';
 import { removeCSDAction, createCSDAction, subscribeAction, unsubscribeAction } from './actions';

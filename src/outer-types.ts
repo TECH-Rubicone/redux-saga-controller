@@ -1,5 +1,4 @@
 
-// local dependencies
 import type { Action } from './actions';
 
 export type { Action };

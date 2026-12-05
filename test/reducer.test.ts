@@ -1,7 +1,5 @@
 
-// outsource dependencies
 
-// local dependencies
 import { TestStore } from './test.mock';
 import { ERROR } from '../src/constant';
 import { forceCast } from '../src/constant';

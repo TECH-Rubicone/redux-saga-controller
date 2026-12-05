@@ -1,7 +1,5 @@
 
-// outsource dependencies
 
-// local dependencies
 import * as CTRL from '../src';
 const { sagas, reducer, prepareController, useController, useControllerActions, useControllerData, useControllerSubscribe } = CTRL;
 

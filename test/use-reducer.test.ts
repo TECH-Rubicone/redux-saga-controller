@@ -1,8 +1,6 @@
 
-// outsource dependencies
 import { act } from '@testing-library/react';
 
-// local dependencies
 import { SECRET } from '../src/constant';
 import { useReducer } from '../src/use-reducer';
 import { Controller, prepareController } from '../src';
