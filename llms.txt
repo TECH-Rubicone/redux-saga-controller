@@ -1,0 +1,49 @@
+# redux-saga-controller
+
+> A tool to simplify work with react, redux and redux-saga. One `create` call gives a piece of redux state, its action creators and a root saga. They live only while a React component which connected the controller is mounted.
+
+Version 2 requires react >=18, react-redux >=9, redux >=5 and redux-saga 1.x.
+
+## For AI agents
+
+- [Complete reference in one file](https://redux-saga-controller.js.org/llms-full.txt): API, rules, patterns and TypeScript. Read this one first.
+
+## Docs
+
+- [Overview](https://redux-saga-controller.js.org/docs/Introductions): what is a controller and why to use it
+- [Getting Started](https://redux-saga-controller.js.org/docs/Introductions/getting-started): store setup, the first controller and component
+- [How it works](https://redux-saga-controller.js.org/docs/Introductions/how-it-works): life of a controller and common mistakes
+- [Migration to version 2](https://redux-saga-controller.js.org/docs/Introductions/migration-v2)
+
+## Recipes
+
+- [Loading and errors](https://redux-saga-controller.js.org/docs/recipes/loading-and-errors)
+- [Reload when a parameter changes](https://redux-saga-controller.js.org/docs/recipes/reload-on-param-change)
+- [Search as you type](https://redux-saga-controller.js.org/docs/recipes/search-as-you-type)
+- [Submit a form](https://redux-saga-controller.js.org/docs/recipes/submit-a-form)
+- [Share a controller between components](https://redux-saga-controller.js.org/docs/recipes/share-between-components)
+- [Keep data between pages](https://redux-saga-controller.js.org/docs/recipes/keep-data-between-pages)
+- [Use data of another controller](https://redux-saga-controller.js.org/docs/recipes/use-another-controller)
+
+## API
+
+- [create](https://redux-saga-controller.js.org/docs/api-reference/controller/create)
+- [createController](https://redux-saga-controller.js.org/docs/api-reference/controller/create-controller)
+- [Controller data](https://redux-saga-controller.js.org/docs/api-reference/controller-data/data): options of `create`
+- [Output controller values](https://redux-saga-controller.js.org/docs/api-reference/controller-data/controller-values)
+- [select](https://redux-saga-controller.js.org/docs/api-reference/select)
+- [updateCtrl](https://redux-saga-controller.js.org/docs/api-reference/action-creators/update-ctrl)
+- [clearCtrl](https://redux-saga-controller.js.org/docs/api-reference/action-creators/clear-ctrl)
+
+## Hooks
+
+- [useController](https://redux-saga-controller.js.org/docs/hooks/use-controller)
+- [useControllerData](https://redux-saga-controller.js.org/docs/hooks/use-controller-data)
+- [useControllerActions](https://redux-saga-controller.js.org/docs/hooks/use-controller-actions)
+- [useControllerSubscribe](https://redux-saga-controller.js.org/docs/hooks/use-controller-subscribe)
+
+## Optional
+
+- [Example JS](https://github.com/TECH-Rubicone/redux-saga-controller/tree/master/app-example-js)
+- [Example TS](https://github.com/TECH-Rubicone/redux-saga-controller/tree/master/app-example-ts)
+- [Release Notes](https://github.com/TECH-Rubicone/redux-saga-controller/releases)

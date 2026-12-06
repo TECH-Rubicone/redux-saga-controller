@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkredux_saga_controller)?globalThis.webpackChunkredux_saga_controller:globalThis.webpackChunkredux_saga_controller=[]).push([[7472],{5513(e){e.exports=JSON.parse('{"title":"Recent posts","items":[]}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkredux_saga_controller)?globalThis.webpackChunkredux_saga_controller:globalThis.webpackChunkredux_saga_controller=[]).push([[3192],{3192(r,a,e){e.d(a,{createArchitectureServices:()=>l.S});var l=e(4549);e(184)}}]);
