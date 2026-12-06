@@ -75,7 +75,7 @@ What a controller has:
 | `controller.action.<name>.TYPE` | `"@<prefix>-state/<name or suffix>"`, use in `takeEvery` and other effects |
 | `controller.action.updateCtrl(partial)` | shallow merge of `partial` into the controller state |
 | `controller.action.clearCtrl()` | brings the controller state back to `initial` |
-| `controller.select(state)` | selector of the controller state, returns `initial` while the controller is not connected |
+| `controller.select(state)` | selector of the controller state, returns `initial` while the controller is not connected, the same object while the data is not changed, do not mutate it |
 
 ## Hooks
 

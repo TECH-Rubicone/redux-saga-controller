@@ -19,7 +19,17 @@ export const createSelectorIsConnected = (id: string) => (
   state: GlobalState
 ): boolean => Boolean(selectMeta(state)?.[id]?.connected);
 export function createSelectorActualCSD<Initial> (id: string, initial: Initial) {
-  return (state: GlobalState, ...args: unknown[]): Initial => Object.assign({}, initial, select(state)?.[id]);
+  // NOTE keep the last result, the same data gives the same object to avoid extra renders with "useSelector"
+  let lastData: unknown;
+  let lastResult: Initial | null = null;
+  return (state: GlobalState, ...args: unknown[]): Initial => {
+    const data = select(state)?.[id];
+    if (!lastResult || data !== lastData) {
+      lastData = data;
+      lastResult = Object.assign({}, initial, data);
+    }
+    return lastResult;
+  };
 }
 const initial = { [PATH.META]: {} };
 export const reducer: Reducer = (state: State = initial, action: UnknownAction) => {

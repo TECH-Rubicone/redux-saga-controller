@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-Selector function to get data of the controller from the redux state. Until the controller is connected it returns the `initial` data.
+Selector function to get data of the controller from the redux state. Until the controller is connected it returns the `initial` data. It returns the same object while the data of the controller is not changed, so it is safe for `useSelector`. Do not mutate the result.
 
 :::
 
