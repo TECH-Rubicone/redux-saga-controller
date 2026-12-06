@@ -14,6 +14,12 @@
 - Runs the checks and the build (`prepublishOnly`) and publishes the project to the NPM registry
 - Creates the tag `X.X.X` and the GitHub release `vX.X.X` with generated notes, edit the notes on the Releases page if needed
 
+### How the workflow is allowed to publish
+
+- NPM trusts the workflow file `npm-publish.yml` of this repository (trusted publishing), no token is stored in the secrets
+- It is set on npmjs.com: package `redux-saga-controller` → Settings → Trusted Publisher, with `npm publish` allowed
+- If the workflow file is renamed, update the trusted publisher on npmjs.com too
+
 ### What the `Deploy docusaurus` workflow does
 
 - Builds `website` and deploys it to GitHub Pages on each merge to `master`
