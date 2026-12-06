@@ -82,7 +82,8 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
 // NOTE specific thing to handle HYDRATE action or similar for all controllers
 type ExtraHandler = { (state: State, action: UnknownAction): State }
 type ExtraHandlers = { [key: string]: ExtraHandler; }
-const extraHandlers: ExtraHandlers = {};
+// NOTE without prototype, an action type like "toString" should not find a method of object
+const extraHandlers: ExtraHandlers = Object.create(null);
 export const extraReducers = (handlers: ExtraHandlers) => {
   if (!isPlainObject(handlers)) {
     throw new Error(ERROR.EXTRA_REDUCER_VALIDATION());
