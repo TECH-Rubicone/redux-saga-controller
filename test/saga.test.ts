@@ -1,12 +1,13 @@
 
 import createSagaMiddleware from 'redux-saga';
 import { testSaga } from 'redux-saga-test-plan';
-import { createStore, applyMiddleware, combineReducers } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import { createMockTask } from '@redux-saga/testing-utils';
 
 import { SECRET } from '../src/constant';
 import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
 import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';
+import { serializableCheck } from './test.mock';
 import { createSelectorIsConnected } from '../src/reducer';
 import { take, put } from 'redux-saga/effects';
 import { subscribeAction, unsubscribeAction, updateCSDMetaAction, createCSDAction, removeCSDAction } from '../src/actions';
@@ -99,7 +100,10 @@ describe('Controller subscription', () => {
   it('should keep subscriptions alive after an error of a subscriber', () => {
     const errors: Error[] = [];
     const saga = createSagaMiddleware({ onError: error => errors.push(error) });
-    const store = createStore(combineReducers({ [path]: reducer }), applyMiddleware(saga));
+    const store = configureStore({
+      reducer: { [path]: reducer },
+      middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck }).concat(saga),
+    });
     saga.run(sagas);
     const broken = prepareController({}, function * () { throw new Error('broken'); }, {}, 'broken');
     let started = false;
@@ -122,7 +126,10 @@ describe('Controller subscription', () => {
 
   it('should not leave data written by a cancelled subscriber', () => {
     const saga = createSagaMiddleware();
-    const store = createStore(combineReducers({ [path]: reducer }), applyMiddleware(saga));
+    const store = configureStore({
+      reducer: { [path]: reducer },
+      middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck }).concat(saga),
+    });
     saga.run(sagas);
     const late: Controller<Record<string, ActionCreator<unknown>>, { loading: boolean }> = prepareController({}, function * () {
       try {

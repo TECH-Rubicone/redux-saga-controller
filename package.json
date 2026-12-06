@@ -58,6 +58,7 @@
   "homepage": "https://github.com/TECH-Rubicone/redux-saga-controller#readme",
   "devDependencies": {
     "@redux-saga/testing-utils": "^1.2.3",
+    "@reduxjs/toolkit": "^2.16.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-swc": "^0.4.1",
     "@swc/core": "^1.16.30",
