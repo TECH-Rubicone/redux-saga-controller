@@ -31,12 +31,14 @@ export default prepareController;
  * IMPORTANT in one time in the DOM "useController" can subscribed not more than one time for one controller
  * if you need get some useful thing of controller outside of component subscriber use hook helpers
  */
-export function useController<Actions, Initial> (controller: Controller<Actions, Initial>) {
+export function useController<Actions, Initial> (
+  controller: Controller<Actions, Initial>
+): readonly [Initial, Actions, boolean] {
   return [
     useReducer(controller),
     useActions(controller),
     useSubscribe(controller),
-  ] as const;
+  ];
 }
 
 /**

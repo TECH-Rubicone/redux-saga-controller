@@ -2,7 +2,7 @@
 import type { Reducer, UnknownAction } from 'redux';
 
 import { PATH, ERROR, isPlainObject } from './constant';
-import { type Action, createCSDAction, removeCSDAction, clearCSDAction, updateCSDAction, updateCSDMetaAction } from './actions';
+import { createCSDAction, removeCSDAction, clearCSDAction, updateCSDAction, updateCSDMetaAction } from './actions';
 
 export const path = PATH.REDUCER;
 
@@ -33,17 +33,18 @@ export function createSelectorActualCSD<Initial> (id: string, initial: Initial) 
 }
 const initial = { [PATH.META]: {} };
 export const reducer: Reducer = (state: State = initial, action: UnknownAction) => {
-  // NOTE redux gives unknown action, the payload shape is checked below
-  const { type, payload } = action as Action<{ id?: string, data?: Record<string, unknown> }>;
+  const { type } = action;
   // NOTE ability to apply very specific an bed things for example "HYDRATE"
   if (typeof extraHandlers[type] === 'function') {
-    return extraHandlers[type](state, action as Action<unknown>);
+    return extraHandlers[type](state, action);
   }
+  // NOTE redux gives unknown action, check the shape of payload instead of a cast
+  const payload = isPlainObject(action.payload) ? action.payload : {};
   // NOTE "id" it's required unique identifier for dynamic reducers
-  const id = payload?.id;
+  const id = payload.id;
   // NOTE mostly impossible to simulate controller actions but just in case
-  if (!id) { return state; }
-  const data = payload.data || {};
+  if (!id || typeof id !== 'string') { return state; }
+  const data = isPlainObject(payload.data) ? payload.data : {};
   const ctrlData = state[id] || {};
   const meta = state[PATH.META] || {};
   const ctrlMeta = meta[id] || {};
@@ -76,7 +77,7 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
 };
 
 // NOTE specific thing to handle HYDRATE action or similar for all controllers
-type ExtraHandler = { (state: State, action: Action<unknown>): State }
+type ExtraHandler = { (state: State, action: UnknownAction): State }
 type ExtraHandlers = { [key: string]: ExtraHandler; }
 const extraHandlers: ExtraHandlers = {};
 export const extraReducers = (handlers: ExtraHandlers) => {
