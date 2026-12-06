@@ -4,7 +4,7 @@ import { Task } from 'redux-saga';
 import { Subscriber } from './saga';
 import { Selector, createSelectorActualCSD } from './reducer';
 import { createClearCtrl, createUpdateCtrl, createAction } from './actions';
-import { ERROR, SECRET, forceCast, hash, isSubscriber, isPlainObject } from './constant';
+import { ERROR, SECRET, hash, isSubscriber, isPlainObject } from './constant';
 
 type ActAnnotation= Record<string, unknown>;
 type PrivateData<Initial> = {
@@ -49,8 +49,8 @@ export function prepareController<Actions, Initial> (
 
   return {
     id,
-    // NOTE fuck typescript to allow setup action interface outside even if it will be wrong ;)
-    action: forceCast<Actions>(action),
+    // NOTE "Actions" is set from outside, it can not be checked against the built action creators
+    action: action as Actions,
     select: createSelectorActualCSD(id, initial),
     [SECRET]: {
       initial,

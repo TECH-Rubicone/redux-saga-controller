@@ -15,11 +15,6 @@ const rand = () => Math.floor(Math.random() * 32).toString(32);
 export const hash = (): string => [rand(), rand(), rand(), ++counter].join('');
 
 /**************************************
- * lets fuck TS using bloody hacks :)
- **************************************/
-export function forceCast<T> (value: unknown): T { return value as T; }
-
-/**************************************
  *          CONSTANTS
  **************************************/
 // NOTE private things on public object

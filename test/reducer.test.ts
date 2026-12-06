@@ -2,7 +2,6 @@
 
 import { TestStore } from './test.mock';
 import { ERROR } from '../src/constant';
-import { forceCast } from '../src/constant';
 import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
 import { createSelectorIsConnected, extraReducers } from '../src/reducer';
 import { createCSDAction, removeCSDAction, updateCSDAction, clearCSDAction, updateCSDMetaAction } from '../src/actions';
@@ -102,7 +101,7 @@ describe('Controller reducer @CSD-store', () => {
 
   describe('state without "@meta"', () => {
     // NOTE for example preloaded or hydrated state
-    const preloaded = forceCast<ReturnType<typeof reducer>>({ [ctrl.id]: { test: false } });
+    const preloaded = { [ctrl.id]: { test: false } } as ReturnType<typeof reducer>;
 
     it('Should ignore foreign action with "payload.id"', () => {
       expect(reducer(preloaded, { type: 'foreign', payload: { id: ctrl.id } })).toBe(preloaded);
@@ -119,19 +118,19 @@ describe('Controller reducer @CSD-store', () => {
 
   describe('extra reducers', () => {
     it('Should validate entry', () => {
-      expect(() => extraReducers(forceCast(''))).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
-      expect(() => extraReducers(forceCast([]))).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
-      expect(() => extraReducers(forceCast(() => ''))).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
-      expect(() => extraReducers(forceCast({ test: 'validation' }))).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
-      expect(() => extraReducers(forceCast({}))).not.toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
-      expect(() => extraReducers(forceCast({ test: () => '' }))).not.toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers('' as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers([] as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers((() => '') as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers({ test: 'validation' } as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers({} as never)).not.toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
+      expect(() => extraReducers({ test: () => '' } as never)).not.toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
     });
     it('Should affect controller state', () => {
       const type = 'test';
       const data = { ha: 'ha' };
       const extraHandler = () => data;
       // NOTE setup extra handler
-      extraReducers(forceCast({ [type]: extraHandler }));
+      extraReducers({ [type]: extraHandler } as never);
       // NOTE set store data
       store.dispatch(createCSDAction({ id: ctrl.id, data: initial }));
       // NOTE fire extra reducer action
