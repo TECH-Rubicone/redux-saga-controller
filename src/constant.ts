@@ -7,16 +7,12 @@ export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber 
 // NOTE the check by constructor name fails for compiled generators
 // export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber === 'function'
 //   && subscriber.constructor && subscriber.constructor.name === 'GeneratorFunction';
-/**************************************
- * 100% unique hash
- **************************************/
+
+// NOTE unique only within one loaded copy of the library
 let counter = 0;
 const rand = () => Math.floor(Math.random() * 32).toString(32);
 export const hash = (): string => [rand(), rand(), rand(), ++counter].join('');
 
-/**************************************
- *          CONSTANTS
- **************************************/
 // NOTE private things on public object
 export const SECRET = Symbol('¯\\_(ツ)_/¯');
 
@@ -29,9 +25,7 @@ export const PREFIX = {
   SAGA: `@CSD-action-${hash()}/` as 'value',
   REDUCER: `@CSD-store-${hash()}/` as 'value',
 };
-/**************************************
- *          ERRORS
- **************************************/
+
 export const ERROR = {
   EXTRA_REDUCER_VALIDATION: () => 'redux-saga-controller:\n "ExtraReducers" should be an object with functions',
   PREPARE_ACTIONS_REQUIRED: () => 'redux-saga-controller:\n "Actions" is required and should be a plain object (first argument)',

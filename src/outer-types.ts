@@ -5,9 +5,6 @@ export type { Action };
 export type { State } from './reducer';
 export type { Subscriber } from './saga';
 export type { Controller } from './prepare';
-/**************************************
- *              TYPING
- **************************************/
 
 export interface ActionCreator<Payload> {
   (payload?: Payload): Action<Payload>
