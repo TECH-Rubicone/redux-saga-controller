@@ -29,6 +29,8 @@ export const PREFIX = {
 
 export const ERROR = {
   EXTRA_REDUCER_VALIDATION: () => 'redux-saga-controller:\n "ExtraReducers" should be an object with functions',
+  REDUCER_NOT_CONNECTED: () => `redux-saga-controller:\n "reducer" is not found in the redux state under the key "${PATH.REDUCER}" => controllers will never be connected`,
+  SAGAS_NOT_RUN: () => 'redux-saga-controller:\n "sagas" are not run by the saga middleware => controllers will never be connected',
   PREPARE_ACTIONS_REQUIRED: () => 'redux-saga-controller:\n "Actions" is required and should be a plain object (first argument)',
   PREPARE_INITIAL_REQUIRED: () => 'redux-saga-controller:\n "Initial" is required and should be a plain object (third argument)',
   PREPARE_SUBSCRIBER_REQUIRED: () => 'redux-saga-controller:\n "Subscriber" is required and should be a saga generator (second argument)',

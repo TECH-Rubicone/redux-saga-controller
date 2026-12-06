@@ -114,8 +114,8 @@ updateCtrl({ disabled: true });
 
 Check the store setup from [Getting Started](/docs/Introductions/getting-started):
 
-- the `reducer` of the package is connected under the key `path`;
-- the `sagas` of the package are run by the saga middleware;
+- the `reducer` of the package is connected under the key `path`, otherwise the console has an error `"reducer" is not found in the redux state`;
+- the `sagas` of the package are run by the saga middleware, otherwise the console has an error `"sagas" are not run by the saga middleware`;
 - the action is listed in `subscriber` with `takeEvery` or another effect.
 
 ### The action is fired before the controller is connected

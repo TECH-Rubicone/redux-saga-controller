@@ -15,9 +15,18 @@ type GlobalState = { [reducer: string]: unknown; } & { [PATH.REDUCER]: State; }
 // SELECTOR
 const select = (state: GlobalState): State => state[PATH.REDUCER] || {};
 const selectMeta = (state: GlobalState): Meta => select(state)[PATH.META] || {};
+// NOTE said only once, the selector runs on each change of the state
+let isReducerChecked = false;
 export const createSelectorIsConnected = (id: string) => (
   state: GlobalState
-): boolean => Boolean(selectMeta(state)?.[id]?.connected);
+): boolean => {
+  if (!isReducerChecked) {
+    isReducerChecked = true;
+    // NOTE no throwing error to avoid breakdown
+    if (!state[PATH.REDUCER]) { console.error(new Error(ERROR.REDUCER_NOT_CONNECTED())); }
+  }
+  return Boolean(selectMeta(state)?.[id]?.connected);
+};
 export function createSelectorActualCSD<Initial> (id: string, initial: Initial) {
   // NOTE keep the last result, the same data gives the same object to avoid extra renders with "useSelector"
   let lastData: unknown;
