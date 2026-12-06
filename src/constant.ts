@@ -1,17 +1,17 @@
 
 export const isPlainObject = (value: unknown): boolean => Object.prototype.toString.call(value) === '[object Object]';
 
-// FIXME on production build the generator will compile to "function"
+// NOTE only "function" may be checked, a generator of application is often compiled to a plain function
+// and saga runs a plain function as well
 export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber === 'function';
-// FIXME it's mean the validation is "isSubscriber" should be simplified too
+// NOTE the check by constructor name fails for compiled generators
 // export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber === 'function'
 //   && subscriber.constructor && subscriber.constructor.name === 'GeneratorFunction';
 /**************************************
  * 100% unique hash
  **************************************/
 let counter = 0;
-// eslint-disable-next-line no-bitwise
-const rand = () => (Math.random() * 32 | 0).toString(32);
+const rand = () => Math.floor(Math.random() * 32).toString(32);
 export const hash = (): string => [rand(), rand(), rand(), ++counter].join('');
 
 /**************************************
