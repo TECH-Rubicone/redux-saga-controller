@@ -15,7 +15,7 @@ A **controller** is one object which describes one feature of your application, 
 
 - **state** - a piece of the redux state with the initial data you set;
 - **action creators** - generated from the list of names you set;
-- **saga** - a root saga of the feature, where you react on the actions.
+- **saga** - a root saga of the feature, where you react to the actions.
 
 ```mermaid
 flowchart LR

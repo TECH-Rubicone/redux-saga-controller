@@ -28,7 +28,7 @@ export const controller = create({
 });
 
 function * initializeSaga ({ payload }) {
-  // NOTE bring reducer to initial state before start initialization
+  // NOTE bring the reducer to the initial state before the initialization starts
   yield put(controller.action.clearCtrl());
   const data = yield call(getUser, payload.id);
   yield put(controller.action.updateCtrl({ data, initialized: true }));

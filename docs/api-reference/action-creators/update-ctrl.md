@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-This is an action creator which helps you to update controller reducer.
+This is an action creator which helps you to update the controller reducer.
 
 :::
 

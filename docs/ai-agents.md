@@ -35,7 +35,7 @@ Reference: https://redux-saga-controller.js.org/llms-full.txt
 - Each controller has a unique `prefix`.
 - Do not write reducers, action types or action creators for a feature. Change the state with `updateCtrl` and `clearCtrl`.
 - `updateCtrl` merges only the first level of the state.
-- Subscribe on actions by `controller.action.name.TYPE`.
+- Subscribe to actions by `controller.action.name.TYPE`.
 - Connect a controller in one component with `useController`. In other components use `useControllerData` and `useControllerActions`.
 - Actions from the hooks are already wrapped with `dispatch`.
 - Do not update a controller in `finally` of a saga without a check of `cancelled()`.
@@ -52,4 +52,4 @@ Reference: https://redux-saga-controller.js.org/llms-full.txt
 | Updates a nested field with `updateCtrl({ data: { age: 31 } })` | Pass the whole nested object, `updateCtrl` merges only the first level |
 | Builds the action type as a string | `controller.action.name.TYPE` |
 
-The reasons of each rule are explained in [How it works](/docs/Introductions/how-it-works).
+The reasons for each rule are explained in [How it works](/docs/Introductions/how-it-works).

@@ -8,8 +8,8 @@ import { type Controller, prepareController, create, getControllerInitialState, 
 export * from './outer-types';
 export { subscribeAction, unsubscribeAction } from './actions';
 /**
- * Controller require connection to react-redux and redux-saga
- * please make sure you connected to react-redux and setup saga subscriber
+ * Controller requires connection to react-redux and redux-saga
+ * please make sure you connected to react-redux and set up saga subscriber
  *
  * @example
  * import { reducer as controllerReducer } from 'redux-saga-controller';
@@ -21,15 +21,15 @@ export { reducer, path, extraReducers } from './reducer';
 
 /**
  * Generate controller annotation
- * Controller require connection to react-redux and redux-saga
+ * Controller requires connection to react-redux and redux-saga
  */
 export { prepareController, create, getControllerInitialState, getControllerChannel, getControllerSubscriber };
 export default prepareController;
 /**
  * HOOK "useController"
- * contain all hooks which are required to make controller alive
- * IMPORTANT in one time in the DOM "useController" can subscribed not more than one time for one controller
- * if you need get some useful thing of controller outside of component subscriber use hook helpers
+ * contains all hooks which are required to make controller alive
+ * IMPORTANT at one time in the DOM "useController" can be subscribed not more than once for one controller
+ * if you need some useful thing of controller outside of component subscriber use hook helpers
  */
 export function useController<Actions, Initial> (
   controller: Controller<Actions, Initial>
@@ -43,18 +43,18 @@ export function useController<Actions, Initial> (
 
 /**
  * HOOK helper "useControllerActions"
- * provide ability to use controller actions outside of component subscriber
+ * provides ability to use controller actions outside of component subscriber
  */
 export const useControllerActions = useActions;
 
 /**
  * HOOK "useControllerData"
- * provide ability to use controller data outside of component subscriber
+ * provides ability to use controller data outside of component subscriber
  */
 export const useControllerData = useReducer;
 
 /**
  * HOOK "useControllerSubscribe"
- * provide ability to connect controller without passing data or actions
+ * provides ability to connect controller without passing data or actions
  */
 export const useControllerSubscribe = useSubscribe;

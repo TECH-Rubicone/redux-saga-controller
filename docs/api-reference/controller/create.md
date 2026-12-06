@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 <Tabs defaultValue="ts">
 <TabItem value="ts" label="TypeScript">
 
-```tsx {40}
+```tsx {35}
 import { Action } from 'redux';
 import { takeEvery, put, select, delay } from 'redux-saga/effects';
 import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';
@@ -21,9 +21,9 @@ interface Act<Payload> extends Action {
 }
 
 // NOTE IMPORTANT!
-// You should add interface only if you will use select effect from redux-saga
-// In all cases except select effect you don't need it
-// It because redux-saga effect select return "any" in all cases
+// You should add an interface only if you use the select effect from redux-saga
+// In all cases except the select effect you don't need it
+// It is because the select effect of redux-saga returns "any" in all cases
 type UserData = {
   name: string;
   age: number;
@@ -38,15 +38,10 @@ interface IInitial {
 interface InitializePayload {
   some: string;
 }
-interface SomePayload {
-  id: number | string;
-  name?: string;
-}
 type GetSelfPayload = { id: string | number };
-// You should add interface for actions its only one way to define payload annotation
+// You should add an interface for actions, it is the only way to define payload annotation
 interface IActions extends ActionCreators<IInitial> {
   initialize: ActionCreator<InitializePayload>;
-  someAction: ActionCreator<SomePayload>;
   getSelf: ActionCreator<GetSelfPayload>;
 }
 
@@ -67,13 +62,13 @@ export const controller:Controller<IActions, IInitial> = create({
   },
 });
 
-// NOTE Example of usage redux sagas
+// NOTE Example of redux sagas usage
 function * initializeSaga ({ type, payload } : Act<InitializePayload>) {
-  // NOTE bring reducer to initial state before start initialization
+  // NOTE bring the reducer to the initial state before the initialization starts
   yield put(controller.action.clearCtrl());
   const { initialized }: IInitial = yield select(controller.select);
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
-    , '\n let assume it`s initial request ;):', payload
+    , '\n assume it is the initial request ;):', payload
     , '\n initialized:', initialized
   );
   // NOTE emulate request
@@ -94,7 +89,7 @@ function * initializeSaga ({ type, payload } : Act<InitializePayload>) {
 function * getSelfSaga ({ type, payload } : Act<GetSelfPayload>) {
   yield put(controller.action.updateCtrl({ disabled: true }));
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
-    , '\n let assume it`s getSlef request ;):', payload
+    , '\n assume it is the getSelf request ;):', payload
   );
   // NOTE emulate request
   yield delay(3e3);
@@ -121,8 +116,8 @@ export const controller = create({
   // NOTE Types for which action creators will be generated
   actions:   {
     initialize: 'init',
-    getSelf: 'test',
-    someAction: 'test',
+    getSelf: 'getSelf',
+    someAction: 'someAction',
   },
   // NOTE Initial data for your redux state
   initial: {
@@ -140,9 +135,9 @@ export const controller = create({
   },
 });
 
-// NOTE Example of usage redux sagas
+// NOTE Example of redux sagas usage
 function * initializeSaga ({ type, payload }) {
-  // NOTE bring reducer to initial state before start initialization
+  // NOTE bring the reducer to the initial state before the initialization starts
   yield put(controller.action.clearCtrl());
   const { initialized } = yield select(controller.select);
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
@@ -167,7 +162,7 @@ function * initializeSaga ({ type, payload }) {
 function * getSelfSaga ({ type, payload }) {
   yield put(controller.action.updateCtrl({ disabled: true }));
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
-    , '\n let assume its request ;):', payload
+    , '\n assume it is the getSelf request ;):', payload
   );
   // NOTE emulate request
   yield delay(3e3);

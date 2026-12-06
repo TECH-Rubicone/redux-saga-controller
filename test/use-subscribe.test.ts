@@ -39,7 +39,7 @@ describe('Controller "useSubscribe"', () => {
 
   it('should subscribe/unsubscribe CSD sagas', () => {
     mockDispatch.mockClear();
-    // NOTE fuck typescript - because jest was mock the "react-redux" here
+    // NOTE fuck typescript - because jest mocks "react-redux" here
     mockedUseSelector.mockClear();
     const { unmount } = renderHook(() => useSubscribe(ctrl));
 

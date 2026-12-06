@@ -9,8 +9,8 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-`useControllerActions` - hook to get all actions *(action creators are already wrapped with dispatch)* from your controller. Provides ability to use
-controller actions outside of component where controller is subscribed. It does not subscribe the controller.
+`useControllerActions` - hook to get all actions *(action creators are already wrapped with dispatch)* from your controller. Provides the ability to use
+controller actions outside of the component where the controller is subscribed. It does not subscribe the controller.
 
 :::
 

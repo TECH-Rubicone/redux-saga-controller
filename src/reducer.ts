@@ -43,13 +43,13 @@ export function createSelectorActualCSD<Initial> (id: string, initial: Initial) 
 const initial = { [PATH.META]: {} };
 export const reducer: Reducer<State> = (state: State = initial, action: UnknownAction) => {
   const { type } = action;
-  // NOTE ability to apply very specific an bed things for example "HYDRATE"
+  // NOTE ability to apply very specific and bad things for example "HYDRATE"
   if (typeof extraHandlers[type] === 'function') {
     return extraHandlers[type](state, action);
   }
   // NOTE redux gives unknown action, check the shape of payload instead of a cast
   const payload = isPlainObject(action.payload) ? action.payload : {};
-  // NOTE "id" it's required unique identifier for dynamic reducers
+  // NOTE "id" is a required unique identifier for dynamic reducers
   const id = payload.id;
   // NOTE mostly impossible to simulate controller actions but just in case
   if (!id || typeof id !== 'string') { return state; }
@@ -71,14 +71,14 @@ export const reducer: Reducer<State> = (state: State = initial, action: UnknownA
   switch (baseType) {
     default: return state;
     case removeCSDAction.TYPE: {
-      // NOTE remove dynamic reducer and it meta information
+      // NOTE remove dynamic reducer and its meta information
       const next: State = { ...state, [PATH.META]: { ...meta } };
       delete next[id];
       delete next[PATH.META][id];
       return next;
     }
     case clearCSDAction.TYPE:
-      // NOTE bring dynamic reducer initial state, a controller which is not connected has nothing to clear
+      // NOTE bring dynamic reducer to initial state, a controller which is not connected has nothing to clear
       return state[id] ? { ...state, [id]: { ...data } } : state;
     case createCSDAction.TYPE:
       // NOTE create dynamic reducer with initial state, but inherit old state if it was

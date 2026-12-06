@@ -9,8 +9,8 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-`useControllerData` - hook to get data of the controller from redux store. Provides ability to use
-controller data outside of component where controller is subscribed. It does not subscribe the controller.
+`useControllerData` - hook to get data of the controller from the redux store. Provides the ability to use
+controller data outside of the component where the controller is subscribed. It does not subscribe the controller.
 :::
 
 <Tabs defaultValue="ts">

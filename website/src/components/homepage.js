@@ -20,7 +20,7 @@ const list = [
     Svg: require('../../static/img/target.svg').default,
     description: (
       <>
-        Lets you focus on develop, and keep your code and file structure simple.
+        Lets you focus on development, and keep your code and file structure simple.
       </>
     ),
   },
@@ -29,7 +29,7 @@ const list = [
     Svg: require('../../static/img/fast-time.svg').default,
     description: (
       <>
-        Lets you develop fast and don't spend time on creating reducers, actions, action creators
+        Lets you develop fast and not spend time on creating reducers, actions, action creators.
       </>
     ),
   },

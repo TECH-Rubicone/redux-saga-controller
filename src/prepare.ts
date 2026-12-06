@@ -40,7 +40,7 @@ export function prepareController<Actions, Initial> (
   const action: ActAnnotation = {};
   // NOTE use same names as in annotation to provide auto suggestions for pure js also
   for (const name in actions) {
-    // NOTE provide ability to setup readable action names within redux devtools
+    // NOTE provide ability to set up readable action names within redux devtools
     action[name] = createAction(`@${id}/${actions[name]}`);
   }
   // NOTE setup system action
@@ -78,7 +78,7 @@ export function create<Actions, Initial> ({ actions, subscriber, initial, prefix
 }
 
 /**
- * rules to selecting controller private data
+ * rules for selecting controller private data
  */
 export function getControllerSubscriber<Actions, Initial> (controller: Controller<Actions, Initial>) {
   return controller[SECRET].subscriber;
