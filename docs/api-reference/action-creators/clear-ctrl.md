@@ -18,6 +18,8 @@ This is an action creator which helps you to bring reducer to initial state.
 controller.action.clearCtrl();
 ```
 
+The action has its own `TYPE` for each controller and the payload `{ id, data }`, where `data` is the `initial` of the controller.
+
 <Tabs defaultValue="ts">
 
 <TabItem value="ts" label="TypeScript">

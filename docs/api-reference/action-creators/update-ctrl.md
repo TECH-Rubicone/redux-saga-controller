@@ -17,6 +17,14 @@ This is an action creator which helps you to update controller reducer.
 controller.action.updateCtrl({ test: 'test' });
 ```
 
+The action has its own `TYPE` for each controller and the payload `{ id, data }`, where `data` is your argument.
+
+```js
+yield takeEvery(controller.action.updateCtrl.TYPE, function * ({ payload }) {
+  // NOTE payload.id === controller.id, payload.data === { test: 'test' }
+});
+```
+
 <Tabs defaultValue="ts">
 <TabItem value="ts" label="TypeScript">
 
