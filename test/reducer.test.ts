@@ -105,6 +105,12 @@ describe('Controller reducer @CSD-store', () => {
       expect(store.select((state: any) => state[path])).not.toHaveProperty(ctrl.id);
       expect(store.select((state: any) => state[path]['@meta'])).not.toHaveProperty(ctrl.id);
     });
+    it('Should ignore update and clear of a controller which is not connected', () => {
+      // NOTE the previous test removed the controller
+      const state = store.select((state: any) => state[path]);
+      expect(reducer(state, ctrl.action.updateCtrl({ late: 'update' }))).toBe(state);
+      expect(reducer(state, ctrl.action.clearCtrl())).toBe(state);
+    });
     it('Should inherit store data on create', () => {
       const update = { some: 'data', test: false };
       store.dispatch(createCSDAction({ id: ctrl.id, data: initial }));

@@ -20,6 +20,8 @@ controller.action.clearCtrl();
 
 The action has its own `TYPE` for each controller and the payload `{ id, data }`, where `data` is the `initial` of the controller.
 
+The action changes the state only while the controller is connected. For a controller which is not connected it does nothing, so it is safe to call it on unmount.
+
 <Tabs defaultValue="ts">
 
 <TabItem value="ts" label="TypeScript">
