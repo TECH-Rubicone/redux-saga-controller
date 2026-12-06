@@ -145,7 +145,7 @@ function * initializeSaga ({ payload }: Act<{ id: number }>) {
 
 ## Rules
 
-1. Give each controller a unique `prefix`. With `create` the default prefix is `'c'` for all controllers, so controllers without a prefix share the same state and action types.
+1. Give each controller a unique `prefix`. Controllers with the same prefix share the same state and action types. Without a prefix a unique one is generated, it is different on each load of the page, so set it when the state is hydrated or persisted.
 2. Connect one controller in one place at the same time (`useController` or `useControllerSubscribe`). In other components use `useControllerData` and `useControllerActions`.
 3. Do not write reducers for a controller. Change its state only with `updateCtrl` and `clearCtrl`.
 4. `updateCtrl` merges only the first level. To change a nested object read the actual value with `yield select(controller.select)` and pass the whole new object.

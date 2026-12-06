@@ -32,4 +32,5 @@ npm install redux-saga-controller@2
 
 - The package has no runtime dependencies anymore, `@babel/runtime` is not installed with it.
 - The data from `useController` and `useControllerData` is compared by content. A component is not rendered again when an unrelated part of the redux state was changed.
+- `create` without a `prefix` generates a unique one, as `createController` does. In version 1 the default was `'c'`, so the state lived under `c-state`. Set `prefix: 'c'` if you read this key by hand or persist it.
 - `createStore` from `redux` 5 is marked as deprecated, but it still works. You may import it as `legacy_createStore` to hide the warning of your editor.

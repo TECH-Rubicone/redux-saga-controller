@@ -143,7 +143,7 @@ return isControllerConnected ? <Child /> : null;
 
 ### Two controllers show the same data
 
-Each controller needs its own `prefix`. With `create` all controllers without a prefix get the same default one and share the data. See [Controller data](/docs/api-reference/controller-data/data).
+Each controller needs its own `prefix`. Two controllers with the same `prefix` share the data and the action types. A controller without a `prefix` gets a generated unique one. See [Controller data](/docs/api-reference/controller-data/data).
 
 ### The saga of the controller throws an error
 

@@ -59,7 +59,7 @@ export function prepareController<Actions, Initial> (
   };
 }
 
-export function create<Actions, Initial> ({ actions, subscriber, initial, prefix = 'c' } : {
+export function create<Actions, Initial> ({ actions, subscriber, initial, prefix } : {
   actions: string[] | ActAnnotation,
   prefix?: string
   initial: Initial,
