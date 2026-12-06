@@ -5,7 +5,7 @@ import { renderHook, act } from '@testing-library/react';
 import { SECRET } from '../src/constant';
 import { Controller, ActionCreator, prepareController } from '../src';
 import { createSelectorIsConnected } from '../src/reducer';
-import { useSubscribe, useReducerSubscribe } from '../src/use-subscribe';
+import { useSubscribe } from '../src/use-subscribe';
 import { createCSDAction, removeCSDAction, subscribeAction, unsubscribeAction } from '../src/actions';
 
 // configure
@@ -25,22 +25,6 @@ describe('Controller "useSubscribe"', () => {
 
   it('should exist', () => {
     expect(useSubscribe).toBeInstanceOf(Function);
-    expect(useReducerSubscribe).toBeInstanceOf(Function);
-  });
-
-  it('should create/remove CSD store', () => {
-    const { unmount } = renderHook(() => useReducerSubscribe(ctrl));
-
-    expect(mockDispatch).toHaveBeenCalledTimes(1);
-    expect(mockDispatch).toHaveBeenCalledWith(createCSDAction({ id: ctrl.id, data: ctrl[SECRET].initial }));
-
-    act(() => {
-      mockDispatch.mockClear();
-      unmount();
-    });
-
-    expect(mockDispatch).toHaveBeenCalledTimes(1);
-    expect(mockDispatch).toHaveBeenCalledWith(removeCSDAction({ id: ctrl.id }));
   });
 
   it('should subscribe/unsubscribe CSD sagas', () => {
@@ -50,7 +34,8 @@ describe('Controller "useSubscribe"', () => {
     const { unmount } = renderHook(() => useSubscribe(ctrl));
 
     expect(mockDispatch).toHaveBeenCalledTimes(2);
-    // NOTE first from "useReducerSubscribe"
+    // NOTE the data is created before the saga is started
+    expect(mockDispatch.mock.calls[0][0]).toEqual(createCSDAction({ id: ctrl.id, data: ctrl[SECRET].initial }));
     expect(mockDispatch.mock.calls[1][0]).toEqual(subscribeAction(ctrl));
 
     expect(useSelector).toHaveBeenCalledTimes(1);
@@ -64,9 +49,20 @@ describe('Controller "useSubscribe"', () => {
     });
 
     expect(mockDispatch).toHaveBeenCalledTimes(2);
-    // NOTE first from "useReducerSubscribe"
-    expect(mockDispatch.mock.calls[0][0]).toEqual(removeCSDAction({ id: ctrl.id }));
-    expect(mockDispatch.mock.calls[1][0]).toEqual(unsubscribeAction(ctrl));
+    // NOTE the saga is stopped before the data is removed
+    expect(mockDispatch.mock.calls[0][0]).toEqual(unsubscribeAction(ctrl));
+    expect(mockDispatch.mock.calls[1][0]).toEqual(removeCSDAction({ id: ctrl.id }));
+  });
+
+  it('should unmount with a falsy result of "dispatch"', () => {
+    mockDispatch.mockClear();
+    mockDispatch.mockImplementationOnce(() => void(0)).mockImplementationOnce(() => void(0));
+    const { unmount } = renderHook(() => useSubscribe(ctrl));
+    act(() => {
+      mockDispatch.mockClear();
+      unmount();
+    });
+    expect(mockDispatch).toHaveBeenCalledTimes(2);
   });
 
 });

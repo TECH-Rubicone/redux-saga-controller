@@ -154,7 +154,7 @@ function * initializeSaga ({ payload }: Act<{ id: number }>) {
 6. Subscribe on actions by `controller.action.name.TYPE`. Do not build the type string by hand.
 7. Fire the first action in the component which connects the controller, or after `isConnected` is `true`. Effects of child components run before effects of the parent, so an action fired from a child on mount is lost.
 8. The state of a controller is removed on unmount. If data should live longer, connect the controller in a component which stays mounted (a layout).
-9. Do not update a controller in `finally` of a saga without `if (!(yield cancelled()))`. After unmount the saga is cancelled, `finally` still runs and `updateCtrl` writes a piece of old data back to the redux state.
+9. Do not update a controller in `finally` of a saga without `if (!(yield cancelled()))`. When a saga is cancelled (for example by `takeLatest`), `finally` still runs and `updateCtrl` there overwrites the state of the new request. On unmount it does no harm, the saga is stopped before the data is removed.
 10. `initial` must be a plain object, `subscriber` must be a function, `actions` must be an array of strings or a plain object. Otherwise `create` throws.
 11. Catch errors inside the `subscriber`. An uncaught error stops the saga of this controller only, the saga middleware reports it and `isConnected` becomes `false` until the component is mounted again.
 12. Do not read `state.controller[...]` by hand. Use `controller.select` or the hooks.
