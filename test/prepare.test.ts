@@ -69,6 +69,9 @@ describe('Controller preparing', () => {
       expect(typeof action.TYPE).toBe('string');
       expect(action.toString()).toBe(action.TYPE);
       expect(action({}).type).toBe(action.TYPE);
+      // NOTE own type for each controller
+      expect(action.TYPE).toContain(ctrl.id);
+      expect(action({}).payload).toEqual(expect.objectContaining({ id: ctrl.id }));
     }
   });
 

@@ -56,7 +56,10 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
   //   , '\n ctrlMeta:', ctrlMeta
   // );
 
-  switch (type) {
+  // NOTE "updateCtrl" and "clearCtrl" have the id of controller at the end of type
+  const baseType = type.endsWith(`/${id}`) ? type.slice(0, -id.length - 1) : type;
+
+  switch (baseType) {
     default: return state;
     case removeCSDAction.TYPE:
       // NOTE remove dynamic reducer and it meta information
