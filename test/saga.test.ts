@@ -1,10 +1,13 @@
 
+import createSagaMiddleware from 'redux-saga';
 import { testSaga } from 'redux-saga-test-plan';
+import { createStore, applyMiddleware, combineReducers } from 'redux';
 import { createMockTask } from '@redux-saga/testing-utils';
 
 import { SECRET } from '../src/constant';
-import { Controller, ActionCreator, prepareController } from '../src';
+import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
 import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';
+import { createSelectorIsConnected } from '../src/reducer';
 import { subscribeAction, unsubscribeAction, updateCSDMetaAction } from '../src/actions';
 
 // configure
@@ -30,21 +33,49 @@ describe('Controller subscription', () => {
   });
 
   it('should SUBSCRIBE controller', () => {
+    const channel = createMockTask();
     testSaga(subscribeSaga, subscribeAction(ctrl))
       .next()
 
-      .fork(ctrl[SECRET].subscriber)
-      .next()
+      .spawn(ctrl[SECRET].subscriber)
+      .next(channel)
 
       .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: true } }))
+      .next()
+
+      .join(channel)
       .next()
 
       .isDone();
   });
 
+  it('should mark controller as not connected after an error of a subscriber', () => {
+    const channel = createMockTask();
+    // NOTE the previous test left its channel on the controller
+    ctrl[SECRET].channel = void(0);
+    testSaga(subscribeSaga, subscribeAction(ctrl))
+      .next()
+
+      .spawn(ctrl[SECRET].subscriber)
+      .next(channel)
+
+      .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: true } }))
+      .next()
+
+      .join(channel)
+      .throw(new Error('broken'))
+
+      .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: false } }))
+      .next()
+
+      .isDone();
+    expect(ctrl[SECRET].channel).toBeUndefined();
+  });
+
   it('should warn SUBSCRIBE controller more then once', () => {
     // NOTE lets assume the channel there means was subscribed before
     ctrl[SECRET].channel = createMockTask();
+    const channel = createMockTask();
     // NOTE due to problems with throwing sagas within "redux-saga-test-plan"
     testSaga(subscribeSaga, subscribeAction(ctrl))
       .next()
@@ -52,13 +83,40 @@ describe('Controller subscription', () => {
       .call(unsubscribeSaga, unsubscribeAction(ctrl))
       .next()
 
-      .fork(ctrl[SECRET].subscriber)
-      .next()
+      .spawn(ctrl[SECRET].subscriber)
+      .next(channel)
 
       .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: true } }))
       .next()
 
+      .join(channel)
+      .next()
+
       .isDone();
+  });
+
+  it('should keep subscriptions alive after an error of a subscriber', () => {
+    const errors: Error[] = [];
+    const saga = createSagaMiddleware({ onError: error => errors.push(error) });
+    const store = createStore(combineReducers({ [path]: reducer }), applyMiddleware(saga));
+    saga.run(sagas);
+    const broken = prepareController({}, function * () { throw new Error('broken'); }, {}, 'broken');
+    let started = false;
+    const healthy = prepareController({}, function * () { started = true; }, {}, 'healthy');
+
+    // NOTE the broken controller should never look connected, even for a moment
+    const seen: boolean[] = [];
+    store.subscribe(() => seen.push(createSelectorIsConnected(broken.id)(store.getState())));
+
+    store.dispatch(subscribeAction(broken));
+    store.dispatch(subscribeAction(healthy));
+
+    // NOTE the error is not lost, it is reported by saga middleware
+    expect(errors).toEqual([new Error('broken')]);
+    expect(started).toBe(true);
+    expect(createSelectorIsConnected(broken.id)(store.getState())).toBe(false);
+    expect(seen).not.toContain(true);
+    expect(createSelectorIsConnected(healthy.id)(store.getState())).toBe(true);
   });
 
   it('should UNSUBSCRIBE controller', () => {
