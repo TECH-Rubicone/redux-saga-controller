@@ -9,12 +9,12 @@
 Go to the root folder of the project. Then link it locally.
 
 ```sh
-cd ~path/to/project/folder/redux-saga-controller
+cd ~/path/to/project/folder/redux-saga-controller
 npm link
 ```
 
 ### Using Linked `redux-saga-controller`
-Go to the `app-example-js` folder of the project. Then use linked locally package of `redux-saga-controller`.
+Go to the `app-example-js` folder of the project. Then use the locally linked package of `redux-saga-controller`.
 
 ```sh
 cd app-example-js
@@ -23,13 +23,13 @@ npm link redux-saga-controller
 ```
 
 ### Run app-example with locally linked `redux-saga-controller`
-Go to the `app-example-js` folder of the project there is a minimal `vite` project. Available all commands provided by `vite`. 
+Go to the `app-example-js` folder of the project, there is a minimal `vite` project. All commands provided by `vite` are available.
 
 ```sh
 cd app-example-js
 npm run start
 ```
 
-#### A possible problem with linking is the duplication of React under root project as peer dependency of the example project. Might be solved by removing `node_modules` for the parent project before running start for the example project.
+#### A possible problem with linking is the duplication of React under the root project as a peer dependency of the example project. It might be solved by removing `node_modules` of the parent project before running start for the example project.
 
-#### To get updates from parent project and using latest local version of `redux-saga-controller` please do not forget `build` it before ¯\\_(ツ)_/¯
+#### To get updates from the parent project and use the latest local version of `redux-saga-controller`, do not forget to `build` it before ¯\\_(ツ)_/¯

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # How it works
 
-This page explains what the package does for you, so you could predict its behavior.
+This page explains what the package does for you, so you can predict its behavior.
 
 ## Where the data lives
 
@@ -19,7 +19,7 @@ All controllers keep their data inside one reducer of the package. In the redux 
     // NOTE internal information of the package
     '@meta': { 'user-state': { connected: true } },
   },
-  // NOTE whatever what you may need
+  // NOTE whatever you may need
   ...
 }
 ```

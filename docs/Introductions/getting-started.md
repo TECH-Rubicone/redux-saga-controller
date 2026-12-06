@@ -35,19 +35,19 @@ const saga = createSagaMiddleware();
 const middleware = compose(applyMiddleware(saga));
 const reducers = combineReducers({
   [path]: reducer,
-  // NOTE whatever what you may need
+  // NOTE whatever you may need
   ...
 });
 
 const store = createStore(reducers, middleware);
 
-// NOTE simple initialize only "controller"
+// NOTE simply initialize only "controller"
 // saga.run(sagas);
-// NOTE or controller with some thing else
+// NOTE or controller with something else
 saga.run(function * () {
-  // NOTE provide to "controller" separated saga process
+  // NOTE give "controller" a separate saga process
   yield fork(sagas);
-  // NOTE whatever what you may need
+  // NOTE whatever you may need
   ...
 });
 
@@ -75,7 +75,7 @@ const saga = createSagaMiddleware();
 const store = configureStore({
   reducer: {
     [path]: reducer,
-    // NOTE whatever what you may need
+    // NOTE whatever you may need
   },
   middleware: getDefaultMiddleware => getDefaultMiddleware({
     // NOTE the controller itself is the payload of these actions, it is not serializable
@@ -99,7 +99,7 @@ Create a controller in a separate file. You describe four things:
 | `prefix`     | Unique name of the controller. It is used as a key in the redux state and in the action types.|
 | `actions`    | Names of the action creators you need.                                                       |
 | `initial`    | Initial data of the controller.                                                              |
-| `subscriber` | Root saga of the controller. Here you subscribe on your actions.                             |
+| `subscriber` | Root saga of the controller. Here you subscribe to your actions.                             |
 
 ```js
 import { create } from 'redux-saga-controller';
@@ -134,7 +134,7 @@ function * initializeSaga ({ type, payload }) {
   yield put(controller.action.clearCtrl());
   // NOTE prepare view data
   ...
-  // NOTE unblock view when will be done all preparations
+  // NOTE unblock view when all preparations are done
   yield put(controller.action.updateCtrl({ initialized: true }));
 }
 function * getSelfSaga ({ type, payload }) {
@@ -210,7 +210,7 @@ That is all. When `Example1` appears on a page, the saga of the controller start
 // useController - to use your controller and you will get all data you need
 const [reducer, actions, isControllerSubscribed] = useController(controller);
 
-// To get separately you can use next hooks
+// To get them separately you can use the next hooks
 const reducer = useControllerData(controller);
 const actions = useControllerActions(controller);
 const isControllerConnected = useControllerSubscribe(controller);
@@ -252,7 +252,7 @@ interface IInitial {
   disabled: boolean;
   data: { name: string; age: number; };
 }
-// You should add interface for actions its only one way to define payload annotation
+// You should add an interface for actions, it is the only way to define payload annotation
 interface IActions extends ActionCreators<IInitial> {
   initialize: ActionCreator<undefined>;
   getSelf: ActionCreator<undefined>;

@@ -31,21 +31,21 @@ The whole documentation:
 - [Keep data between pages](/docs/recipes/keep-data-between-pages)
 - [Use data of another controller](/docs/recipes/use-another-controller)
 
-> **Api Reference/Action**
+> **API Reference/Action**
 
 - [clearCtrl](/docs/api-reference/action-creators/clear-ctrl)
 - [updateCtrl](/docs/api-reference/action-creators/update-ctrl)
 
-> **Api Reference**
+> **API Reference**
 
 - [select](/docs/api-reference/select)
 
-> **Api Reference/Controller**
+> **API Reference/Controller**
 
 - [Controller object annotation using create](/docs/api-reference/controller/create)
 - [Controller function annotation using createController](/docs/api-reference/controller/create-controller)
 
-> **Api Reference/Controller data**
+> **API Reference/Controller data**
 
 - [Controller data](/docs/api-reference/controller-data/data)
 - [Output controller values](/docs/api-reference/controller-data/controller-values)

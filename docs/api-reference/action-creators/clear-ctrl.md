@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-This is an action creator which helps you to bring reducer to initial state.
+This is an action creator which helps you to bring the reducer to the initial state.
 
 :::
 
@@ -42,7 +42,7 @@ interface InitializePayload {
 }
 
 function * initializeSaga ({ type, payload } : Act<InitializePayload> ) {
-  // NOTE bring reducer to initial state before start initialization
+  // NOTE bring the reducer to the initial state before the initialization starts
   yield put(controller.action.clearCtrl());
   // ...
 }
@@ -73,7 +73,7 @@ function User () {
 import { put } from 'redux-saga/effects';
 
 function * initializeSaga ({ type, payload }) {
-  // NOTE bring reducer to initial state before start initialization
+  // NOTE bring the reducer to the initial state before the initialization starts
   yield put(controller.action.clearCtrl());
   // ...
 }

@@ -36,7 +36,7 @@ export function * subscribeSaga<Actions, Initial> (tasks: Tasks, {
   tasks.set(controller, channel);
   // NOTE only for "getControllerChannel", it is the last started one
   controller[SECRET].channel = channel;
-  // NOTE store mark in to redux to provide correct watching of changes
+  // NOTE store mark into redux to provide correct watching of changes
   yield put(updateCSDMetaAction({ id, data: { connected: true } }));
   try {
     // NOTE wait for the end of subscriber, the cancel of channel on unsubscribe cancels this saga too
@@ -55,7 +55,7 @@ export function * unsubscribeSaga<Actions, Initial> (tasks: Tasks, {
   payload: controller
 }: Action<Controller<Actions, Initial>>) {
   const id = controller.id;
-  // NOTE store mark in to redux to provide correct watching of changes
+  // NOTE store mark into redux to provide correct watching of changes
   yield put(updateCSDMetaAction({ id, data: { connected: false } }));
   // NOTE important thing to prevent cancellation of subscribers channel
   const channel = tasks.get(controller);

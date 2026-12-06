@@ -76,8 +76,8 @@ describe('Controller subscription', () => {
     expect(tasks.has(ctrl)).toBe(false);
   });
 
-  it('should warn SUBSCRIBE controller more then once', () => {
-    // NOTE lets assume the channel there means was subscribed before
+  it('should warn SUBSCRIBE controller more than once', () => {
+    // NOTE let's assume the channel is there, it means it was subscribed before
     const tasks: Tasks = new Map([[ctrl, createMockTask()]]);
     const channel = createMockTask();
     const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
@@ -215,7 +215,7 @@ describe('Controller subscription', () => {
   });
 
   it('should UNSUBSCRIBE controller', () => {
-    // NOTE lets assume the channel there
+    // NOTE let's assume the channel is there
     const channel = createMockTask();
     const tasks: Tasks = new Map([[ctrl, channel]]);
     testSaga(unsubscribeSaga, tasks, unsubscribeAction(ctrl))

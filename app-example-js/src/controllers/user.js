@@ -21,7 +21,7 @@ function * initializeSaga ({ type, payload }) {
   yield put(controller.action.clearCtrl());
   const { initialized } = yield select(controller.select);
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
-    , '\n let assume it`s initial request ;):', payload
+    , '\n assume it is the initial request ;):', payload
     , '\n initialized:', initialized
   );
   yield delay(3e3);
@@ -39,7 +39,7 @@ function * initializeSaga ({ type, payload }) {
 function * getSelfSaga ({ type, payload }) {
   yield put(controller.action.updateCtrl({ disabled: true }));
   console.log(`%c ${type} `, 'color: #FF6766; font-weight: bolder; font-size: 12px;'
-    , '\n let assume it`s getSelf request ;):', payload
+    , '\n assume it is the getSelf request ;):', payload
   );
   yield delay(3e3);
   const data = {

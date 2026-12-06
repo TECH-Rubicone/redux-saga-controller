@@ -29,14 +29,13 @@ Two controllers with the same `prefix` share data and actions. When both are con
 
 <TabItem value="ts" label="TypeScript">
 
-```tsx {13}
+```tsx {12}
 import { takeEvery } from 'redux-saga/effects';
 import { Controller, ActionCreators, ActionCreator, create } from 'redux-saga-controller';
 
-// You should add interface for actions its only one way to define payload annotation
+// You should add an interface for actions, it is the only way to define payload annotation
 interface IActions extends ActionCreators<IInitial> {
   initialize: ActionCreator<InitializePayload>;
-  someAction: ActionCreator<SomePayload>;
   getSelf: ActionCreator<GetSelfPayload>;
 }
 
@@ -62,7 +61,7 @@ export const controller:Controller<IActions, IInitial> = create({
 import { takeEvery } from 'redux-saga/effects';
 import createController, { Controller, ActionCreators, ActionCreator } from 'redux-saga-controller';
 
-// You should add interface for actions its only one way to define payload annotation
+// You should add an interface for actions, it is the only way to define payload annotation
 interface IActions extends ActionCreators<IInitial> {
   initialize: ActionCreator<InitializePayload>;
   someAction: ActionCreator<SomePayload>;

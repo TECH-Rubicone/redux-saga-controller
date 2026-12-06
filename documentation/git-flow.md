@@ -7,7 +7,7 @@
 |---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | feature       | Any code changes for a new module or use case should be done on a feature branch. This branch is created based on the current development branch. When all changes are Done, a Pull Request/Merge Request is needed to put all of these to the development branch. |
 | enhancement   | A code change that neither fixes a bug nor adds a feature                                                                                                                                                                                                          |
-| refactoring   | Commits, that rewrite/restructure your code, however does not change any behaviour                                                                                                                                                                                 |
+| refactoring   | Commits, that rewrite/restructure your code, but do not change any behaviour                                                                                                                                                                                 |
 | fix           | If the code changes made from the feature branch were rejected after a release, sprint or demo, any necessary fixes after that should be done on the bugfix branch.                                                                                                |
 | codestyle     | Commits, that do not affect the meaning (white-space, formatting, missing semi-colons, etc)                                                                                                                                                                        |
 | build         | Commits, that affect build components like build tool, dependencies, project version, ...                                                                                                                                                                          |
@@ -16,13 +16,13 @@
 | workflow      | Commits, that affect config files only                                                                                                                                                                                                                             |
 | performance   | Refactoring commit, that improves performance                                                                                                                                                                                                                      |
 | suggestion    | Any new feature or idea that is not part of a release or a sprint. A branch for playing around.                                                                                                                                                                    |
-| test          | Commits, that add missing tests or correcting existing tests                                                                                                                                                                                                       |
-| release       | Commit patter to run automatically publishing to npm                                                                                                                                                                                                               |
+| test          | Commits, that add missing tests or correct existing tests                                                                                                                                                                                                       |
+| release       | Commit pattern to run publishing to npm automatically                                                                                                                                                                                                               |
 
 ### Branch naming:
 
 - Use task type in the branch naming
-- Add task id or some abbr for you task
+- Add task id or some abbr for your task
 - Describe your task
 
 ```BASH

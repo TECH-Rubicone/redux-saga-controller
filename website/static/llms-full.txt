@@ -170,7 +170,7 @@ function * initializeSaga ({ payload }: Act<{ id: number }>) {
 3. Do not write reducers for a controller. Change its state only with `updateCtrl` and `clearCtrl`.
 4. `updateCtrl` merges only the first level. To change a nested object read the actual value with `yield select(controller.select)` and pass the whole new object.
 5. Inside sagas use `yield put(controller.action.name(payload))`. Inside components use the actions from the hooks.
-6. Subscribe on actions by `controller.action.name.TYPE`. Do not build the type string by hand.
+6. Subscribe to actions by `controller.action.name.TYPE`. Do not build the type string by hand.
 7. Fire the first action in the component which connects the controller, or after `isConnected` is `true`. Effects of child components run before effects of the parent, so an action fired from a child on mount is lost.
 8. The state of a controller is removed on unmount. If data should live longer, connect the controller in a component which stays mounted (a layout).
 9. Do not update a controller in `finally` of a saga without `if (!(yield cancelled()))`. When a saga is cancelled (for example by `takeLatest`), `finally` still runs and `updateCtrl` there overwrites the state of the new request. On unmount it does no harm, the saga is stopped before the data is removed.

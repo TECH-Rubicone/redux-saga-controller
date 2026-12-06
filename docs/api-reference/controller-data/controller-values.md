@@ -34,7 +34,7 @@ controller.select(store.getState())
 
 ### Action types
 
-Each action creator has a `TYPE` property built as `@<prefix>-state/<type>`. Use it to subscribe on the action within sagas.
+Each action creator has a `TYPE` property built as `@<prefix>-state/<type>`. Use it to subscribe to the action within sagas.
 
 <Tabs defaultValue="ts">
 <TabItem value="ts" label="TypeScript">
@@ -110,7 +110,7 @@ import { create } from 'redux-saga-controller';
 
 export const controller = create(
   {
-    // initial state controller
+    // initial state of the controller
     initial: {
       initialized: false,
       disabled: true,
@@ -137,7 +137,7 @@ import { create } from 'redux-saga-controller';
 
 export const controller = create(
   {
-    // initial state controller
+    // initial state of the controller
     initial: {
       initialized: false,
       disabled: true,
