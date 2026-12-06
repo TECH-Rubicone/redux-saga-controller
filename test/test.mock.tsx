@@ -3,15 +3,18 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import createSagaMiddleware from 'redux-saga';
 import { renderHook } from '@testing-library/react';
-import { createStore, applyMiddleware, combineReducers, compose, UnknownAction } from 'redux';
+import { UnknownAction } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 
-import { reducer, sagas, path } from '../src'; // Use line below
+import { reducer, sagas, path, subscribeAction, unsubscribeAction } from '../src'; // Use line below
 // NOTE Build the middleware to run our Saga
 const saga = createSagaMiddleware();
-const middleware = compose(applyMiddleware(saga));
-// NOTE explain to ts what is it ;) to avoid type errors
-const reducers = combineReducers({ [path]: reducer });
-export const store = createStore(reducers, middleware);
+// NOTE the controller itself is the payload of subscribe actions, it is not serializable
+export const serializableCheck = { ignoredActions: [subscribeAction.TYPE, unsubscribeAction.TYPE] };
+export const store = configureStore({
+  reducer: { [path]: reducer },
+  middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck }).concat(saga),
+});
 // initialize saga
 saga.run(sagas);
 // store wrapper with connected controller
