@@ -3,6 +3,7 @@ import { act } from '@testing-library/react';
 
 import { SECRET } from '../src/constant';
 import { useReducer } from '../src/use-reducer';
+import { createCSDAction } from '../src/actions';
 import { Controller, ActionCreator, prepareController } from '../src';
 import { store, renderHookWithRedux } from './test.mock';
 
@@ -30,6 +31,8 @@ describe('Controller "useReducer"', () => {
     const expected = Object.assign({}, ctrl[SECRET].initial, update);
 
     act(() => {
+      // NOTE only a connected controller is updated
+      store.dispatch(createCSDAction({ id: ctrl.id, data: ctrl[SECRET].initial }));
       store.dispatch(ctrl.action.updateCtrl(update));
     });
     expect(result.current).toEqual(expected);

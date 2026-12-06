@@ -78,14 +78,14 @@ export const reducer: Reducer<State> = (state: State = initial, action: UnknownA
       return next;
     }
     case clearCSDAction.TYPE:
-      // NOTE bring dynamic reducer initial state
-      return { ...state, [id]: { ...data } };
+      // NOTE bring dynamic reducer initial state, a controller which is not connected has nothing to clear
+      return state[id] ? { ...state, [id]: { ...data } } : state;
     case createCSDAction.TYPE:
       // NOTE create dynamic reducer with initial state, but inherit old state if it was
       return { ...state, [id]: { ...data, ...ctrlData }, [PATH.META]: { ...meta, [id]: {} } };
     case updateCSDAction.TYPE:
-      // NOTE most used action for dynamic reducers
-      return { ...state, [id]: { ...ctrlData, ...data } };
+      // NOTE most used action for dynamic reducers, it should not create data of a controller which is not connected
+      return state[id] ? { ...state, [id]: { ...ctrlData, ...data } } : state;
     case updateCSDMetaAction.TYPE:
       // NOTE internal controller information
       return { ...state, [PATH.META]: { ...meta, [id]: { ...ctrlMeta, ...data } } };

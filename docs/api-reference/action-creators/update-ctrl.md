@@ -19,6 +19,8 @@ controller.action.updateCtrl({ test: 'test' });
 
 The action has its own `TYPE` for each controller and the payload `{ id, data }`, where `data` is your argument.
 
+The action changes the state only while the controller is connected. For a controller which is not connected it does nothing.
+
 ```js
 yield takeEvery(controller.action.updateCtrl.TYPE, function * ({ payload }) {
   // NOTE payload.id === controller.id, payload.data === { test: 'test' }
