@@ -2,7 +2,7 @@
 import { useActions } from './use-actions';
 import { useReducer } from './use-reducer';
 import { useSubscribe } from './use-subscribe';
-import { Controller, prepareController, create, getControllerInitialState, getControllerChannel, getControllerSubscriber } from './prepare';
+import { type Controller, prepareController, create, getControllerInitialState, getControllerChannel, getControllerSubscriber } from './prepare';
 
 // NOTE required TS types
 export * from './outer-types';

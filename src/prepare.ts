@@ -1,8 +1,8 @@
 
-import { Task } from 'redux-saga';
+import type { Task } from 'redux-saga';
 
-import { Subscriber } from './saga';
-import { Selector, createSelectorActualCSD } from './reducer';
+import type { Subscriber } from './saga';
+import { type Selector, createSelectorActualCSD } from './reducer';
 import { createClearCtrl, createUpdateCtrl, createAction } from './actions';
 import { ERROR, SECRET, hash, isSubscriber, isPlainObject } from './constant';
 

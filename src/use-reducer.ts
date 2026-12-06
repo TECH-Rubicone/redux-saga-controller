@@ -1,7 +1,7 @@
 
 import { useSelector, shallowEqual } from 'react-redux';
 
-import { Controller } from './prepare';
+import type { Controller } from './prepare';
 
 // HOOK
 export const useReducer = <Actions, Initial>(controller: Controller<Actions, Initial>): Initial => {

@@ -31,7 +31,7 @@ export function createSelectorActualCSD<Initial> (id: string, initial: Initial) 
   // NOTE keep the last result, the same data gives the same object to avoid extra renders with "useSelector"
   let lastData: unknown;
   let lastResult: Initial | null = null;
-  return (state: GlobalState, ...args: unknown[]): Initial => {
+  return (state: GlobalState): Initial => {
     const data = select(state)?.[id];
     if (!lastResult || data !== lastData) {
       lastData = data;
@@ -41,7 +41,7 @@ export function createSelectorActualCSD<Initial> (id: string, initial: Initial) 
   };
 }
 const initial = { [PATH.META]: {} };
-export const reducer: Reducer = (state: State = initial, action: UnknownAction) => {
+export const reducer: Reducer<State> = (state: State = initial, action: UnknownAction) => {
   const { type } = action;
   // NOTE ability to apply very specific an bed things for example "HYDRATE"
   if (typeof extraHandlers[type] === 'function') {

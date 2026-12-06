@@ -1,10 +1,10 @@
 
-import { Task } from 'redux-saga';
+import type { Task } from 'redux-saga';
 import { spawn, takeEvery, cancel, put, call, join } from 'redux-saga/effects';
 
 import { ERROR, SECRET } from './constant';
 import { type Action, updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
-import { Controller, getControllerSubscriber, getControllerChannel } from './prepare';
+import { type Controller, getControllerSubscriber, getControllerChannel } from './prepare';
 
 export function * subscribeSaga<Actions, Initial> ({
   payload: controller

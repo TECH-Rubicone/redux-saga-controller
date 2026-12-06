@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { Controller } from './prepare';
+import type { Controller } from './prepare';
 import type { ActionCreator } from './outer-types';
 
 // HOOK

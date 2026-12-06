@@ -1,11 +1,11 @@
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { ERROR } from './constant';
 import { isSagasStarted } from './saga';
 import { createSelectorIsConnected } from './reducer';
-import { Controller, getControllerInitialState } from './prepare';
+import { type Controller, getControllerInitialState } from './prepare';
 import { removeCSDAction, createCSDAction, subscribeAction, unsubscribeAction } from './actions';
 
 // NOTE said only once, not for each connected controller
@@ -16,7 +16,8 @@ export const useSubscribe = <Actions, Initial>(controller: Controller<Actions, I
   const id = controller.id;
   const dispatch = useDispatch();
   const initial: Initial = getControllerInitialState(controller);
-  const connected = useSelector(createSelectorIsConnected(id));
+  const selectIsConnected = useMemo(() => createSelectorIsConnected(id), [id]);
+  const connected = useSelector(selectIsConnected);
   useEffect(() => {
     dispatch(createCSDAction({ id, data: initial }));
     dispatch(subscribeAction(controller));

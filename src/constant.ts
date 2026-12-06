@@ -1,9 +1,11 @@
 
+import type { Subscriber } from './saga';
+
 export const isPlainObject = (value: unknown): value is Record<string, unknown> => Object.prototype.toString.call(value) === '[object Object]';
 
 // NOTE only "function" may be checked, a generator of application is often compiled to a plain function
 // and saga runs a plain function as well
-export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber === 'function';
+export const isSubscriber = (subscriber: unknown): subscriber is Subscriber => typeof subscriber === 'function';
 // NOTE the check by constructor name fails for compiled generators
 // export const isSubscriber = (subscriber: unknown): boolean => typeof subscriber === 'function'
 //   && subscriber.constructor && subscriber.constructor.name === 'GeneratorFunction';

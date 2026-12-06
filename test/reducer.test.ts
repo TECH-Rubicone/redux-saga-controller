@@ -114,7 +114,7 @@ describe('Controller reducer @CSD-store', () => {
 
   describe('state without "@meta"', () => {
     // NOTE for example preloaded or hydrated state
-    const preloaded = { [ctrl.id]: { test: false } } as ReturnType<typeof reducer>;
+    const preloaded = { [ctrl.id]: { test: false } } as unknown as ReturnType<typeof reducer>;
 
     it('Should ignore foreign action with "payload.id"', () => {
       expect(reducer(preloaded, { type: 'foreign', payload: { id: ctrl.id } })).toBe(preloaded);
