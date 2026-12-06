@@ -2,9 +2,9 @@ name: Deploy docusaurus
 
 # Controls when the action will run.
 on:
-  release:
-    # This specifies that the build will be triggered when we publish a release
-    types: [published]
+  push:
+    # NOTE each merge to master deploys the documentation
+    branches: [master]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

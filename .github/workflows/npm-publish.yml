@@ -2,9 +2,16 @@ name: NPM Publish
 
 # Controls when the action will run.
 on:
-  release:
-    # This specifies that the build will be triggered when we publish a release
-    types: [published]
+  push:
+    # NOTE each merge to master, the package is published only when "version" of package.json is not on npm yet
+    branches: [master]
+
+# NOTE to create the tag and the GitHub release
+permissions:
+  contents: write
+
+# NOTE two merges one after another should not publish at the same time
+concurrency: npm-publish
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -22,17 +29,28 @@ jobs:
           registry-url: https://registry.npmjs.org/
       # clean install of your projects' deps. We use "npm ci" to avoid package lock changes
       - run: npm ci
-      # NOTE set up git since we will later push to the repo
-      - run: git config --global user.name "GitHub CD bot"
-      - run: git config --global user.email "tech.rubicone@gmail.com"
-      # NOTE upgrade npm version in package.json to the tag used in the release.
-      - run: npm version ${{ github.event.release.tag_name }} --alow-same-version
-      - run: npm publish
+      # NOTE "npm view" prints nothing for a version which is not published
+      - name: Read version
+        id: version
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ -z "$(npm view "$NAME@$VERSION" version 2>/dev/null)" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      # NOTE "prepublishOnly" runs the checks and the build before it
+      - name: Publish to npm
+        if: steps.version.outputs.publish == 'true'
+        run: npm publish
         env:
           # Use a token to publish to NPM. See below for how to set it up
           NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
-      # push the version changes to GitHub
-      - run: git push origin HEAD:master
+      # NOTE the tag and the release of the version, skipped when the release already exists
+      # no "if" here: a run which published but failed to create the release fixes itself on the next run
+      - name: Create GitHub release
+        run: gh release view "$VERSION" || gh release create "$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
         env:
+          VERSION: ${{ steps.version.outputs.version }}
           # The secret is passed automatically. Nothing to configure.
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

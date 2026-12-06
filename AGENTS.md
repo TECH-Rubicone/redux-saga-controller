@@ -47,4 +47,4 @@ For the documentation: `cd website && npm run build`. The build should pass with
 - A change of the public API should update `docs/`, `README.md` and `website/static/llms-full.txt` in the same change.
 - Branches and commits are named by `documentation/git-flow.md`.
 - Do not commit `lib/`, `es/`, `types/`, `coverage/` and `build/`.
-- Publishing is done by a GitHub release, see `documentation/npm-publish.md`. Do not run `npm publish` by hand.
+- Publishing is done by a merge to `master` with a new `version` in `package.json`, see `documentation/npm-publish.md`. Do not run `npm publish` by hand.
