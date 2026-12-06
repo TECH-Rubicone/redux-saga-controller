@@ -1,5 +1,5 @@
 
-export const isPlainObject = (value: unknown): boolean => Object.prototype.toString.call(value) === '[object Object]';
+export const isPlainObject = (value: unknown): value is Record<string, unknown> => Object.prototype.toString.call(value) === '[object Object]';
 
 // NOTE only "function" may be checked, a generator of application is often compiled to a plain function
 // and saga runs a plain function as well
@@ -16,14 +16,15 @@ export const hash = (): string => [rand(), rand(), rand(), ++counter].join('');
 // NOTE private things on public object
 export const SECRET = Symbol('¯\\_(ツ)_/¯');
 
+// NOTE "as const" is not a cast, it keeps the literal types to use them as keys of the state types
 export const PATH = {
-  META: '@meta' as 'value',
-  REDUCER: 'controller' as 'value',
-};
+  META: '@meta',
+  REDUCER: 'controller',
+} as const;
 
 export const PREFIX = {
-  SAGA: `@CSD-action-${hash()}/` as 'value',
-  REDUCER: `@CSD-store-${hash()}/` as 'value',
+  SAGA: `@CSD-action-${hash()}/`,
+  REDUCER: `@CSD-store-${hash()}/`,
 };
 
 export const ERROR = {
