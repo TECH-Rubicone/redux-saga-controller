@@ -6,10 +6,10 @@ import { createMockTask } from '@redux-saga/testing-utils';
 
 import { SECRET } from '../src/constant';
 import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
-import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';
+import { sagas, subscribeSaga, unsubscribeSaga, Tasks } from '../src/saga';
 import { serializableCheck } from './test.mock';
 import { createSelectorIsConnected } from '../src/reducer';
-import { take, put } from 'redux-saga/effects';
+import { take, put, takeEvery } from 'redux-saga/effects';
 import { subscribeAction, unsubscribeAction, updateCSDMetaAction, createCSDAction, removeCSDAction } from '../src/actions';
 
 // configure
@@ -25,10 +25,10 @@ describe('Controller subscription', () => {
     testSaga(sagas)
       .next()
 
-      .takeEvery(subscribeAction.TYPE, subscribeSaga)
+      .takeEvery(subscribeAction.TYPE, subscribeSaga, new Map())
       .next()
 
-      .takeEvery(unsubscribeAction.TYPE, unsubscribeSaga)
+      .takeEvery(unsubscribeAction.TYPE, unsubscribeSaga, new Map())
       .next()
 
       .isDone();
@@ -36,7 +36,8 @@ describe('Controller subscription', () => {
 
   it('should SUBSCRIBE controller', () => {
     const channel = createMockTask();
-    testSaga(subscribeSaga, subscribeAction(ctrl))
+    const tasks: Tasks = new Map();
+    testSaga(subscribeSaga, tasks, subscribeAction(ctrl))
       .next()
 
       .spawn(ctrl[SECRET].subscriber)
@@ -49,13 +50,13 @@ describe('Controller subscription', () => {
       .next()
 
       .isDone();
+    expect(tasks.get(ctrl)).toBe(channel);
   });
 
   it('should mark controller as not connected after an error of a subscriber', () => {
     const channel = createMockTask();
-    // NOTE the previous test left its channel on the controller
-    ctrl[SECRET].channel = void(0);
-    testSaga(subscribeSaga, subscribeAction(ctrl))
+    const tasks: Tasks = new Map();
+    testSaga(subscribeSaga, tasks, subscribeAction(ctrl))
       .next()
 
       .spawn(ctrl[SECRET].subscriber)
@@ -72,17 +73,19 @@ describe('Controller subscription', () => {
 
       .isDone();
     expect(ctrl[SECRET].channel).toBeUndefined();
+    expect(tasks.has(ctrl)).toBe(false);
   });
 
   it('should warn SUBSCRIBE controller more then once', () => {
     // NOTE lets assume the channel there means was subscribed before
-    ctrl[SECRET].channel = createMockTask();
+    const tasks: Tasks = new Map([[ctrl, createMockTask()]]);
     const channel = createMockTask();
+    const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
     // NOTE due to problems with throwing sagas within "redux-saga-test-plan"
-    testSaga(subscribeSaga, subscribeAction(ctrl))
+    testSaga(subscribeSaga, tasks, subscribeAction(ctrl))
       .next()
 
-      .call(unsubscribeSaga, unsubscribeAction(ctrl))
+      .call(unsubscribeSaga, tasks, unsubscribeAction(ctrl))
       .next()
 
       .spawn(ctrl[SECRET].subscriber)
@@ -95,6 +98,43 @@ describe('Controller subscription', () => {
       .next()
 
       .isDone();
+    // NOTE only the duplicate of subscription, the controller is not compared with itself by prefix
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0][0])).toContain('Duplicate of controller subscription');
+    error.mockRestore();
+  });
+
+  it('should keep own subscriber of one controller for each store', () => {
+    const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
+    const handled: string[] = [];
+    const shared = prepareController({}, function * () {
+      yield takeEvery('ping', function * ({ from }: { type: string, from: string }) { handled.push(from); });
+    }, {}, 'shared');
+    const createStore = () => {
+      const saga = createSagaMiddleware();
+      const store = configureStore({
+        reducer: { [path]: reducer },
+        middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck }).concat(saga),
+      });
+      saga.run(sagas);
+      return store;
+    };
+    const first = createStore();
+    const second = createStore();
+
+    first.dispatch(subscribeAction(shared));
+    second.dispatch(subscribeAction(shared));
+    // NOTE it is not a duplicate, the stores are different
+    expect(error).not.toHaveBeenCalled();
+
+    first.dispatch(unsubscribeAction(shared));
+    first.dispatch({ type: 'ping', from: 'first' });
+    second.dispatch({ type: 'ping', from: 'second' });
+    // NOTE the subscriber of the second store is still alive
+    expect(handled).toEqual(['second']);
+    expect(createSelectorIsConnected(shared.id)(first.getState())).toBe(false);
+    expect(createSelectorIsConnected(shared.id)(second.getState())).toBe(true);
+    error.mockRestore();
   });
 
   it('should keep subscriptions alive after an error of a subscriber', () => {
@@ -176,8 +216,9 @@ describe('Controller subscription', () => {
 
   it('should UNSUBSCRIBE controller', () => {
     // NOTE lets assume the channel there
-    const channel = ctrl[SECRET].channel = createMockTask();
-    testSaga(unsubscribeSaga, unsubscribeAction(ctrl))
+    const channel = createMockTask();
+    const tasks: Tasks = new Map([[ctrl, channel]]);
+    testSaga(unsubscribeSaga, tasks, unsubscribeAction(ctrl))
       .next()
 
       .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: false } }))
@@ -190,7 +231,7 @@ describe('Controller subscription', () => {
   });
 
   it('should prevent "cancel" on UNSUBSCRIBE controller to avoid killing main process', () => {
-    testSaga(unsubscribeSaga, unsubscribeAction(ctrl))
+    testSaga(unsubscribeSaga, new Map(), unsubscribeAction(ctrl))
       .next()
 
       .put(updateCSDMetaAction({ id: ctrl.id, data: { connected: false } }))
