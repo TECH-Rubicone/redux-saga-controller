@@ -100,6 +100,23 @@ describe('Controller reducer @CSD-store', () => {
     });
   });
 
+  describe('state without "@meta"', () => {
+    // NOTE for example preloaded or hydrated state
+    const preloaded = forceCast<ReturnType<typeof reducer>>({ [ctrl.id]: { test: false } });
+
+    it('Should ignore foreign action with "payload.id"', () => {
+      expect(reducer(preloaded, { type: 'foreign', payload: { id: ctrl.id } })).toBe(preloaded);
+    });
+
+    it('Should handle controller actions', () => {
+      const connected = reducer(preloaded, updateCSDMetaAction({ id: ctrl.id, data: { connected: true } }));
+      expect(createSelectorIsConnected(ctrl.id)({ [path]: connected })).toBe(true);
+      expect(connected[ctrl.id]).toEqual({ test: false });
+      expect(reducer(preloaded, updateCSDAction({ id: ctrl.id, data: { some: 'data' } }))[ctrl.id])
+        .toEqual({ test: false, some: 'data' });
+    });
+  });
+
   describe('extra reducers', () => {
     it('Should validate entry', () => {
       expect(() => extraReducers(forceCast(''))).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));

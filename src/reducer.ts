@@ -36,7 +36,7 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
   const data = payload.data || {};
   const ctrlData = state[id] || {};
   const meta = state[PATH.META] || {};
-  const ctrlMeta = state[PATH.META][id] || {};
+  const ctrlMeta = meta[id] || {};
 
   // id && console.log(`${type} =>  ${id}`
   //   // , '\n state:', JSON.stringify(state, null, 4)
