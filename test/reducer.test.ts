@@ -25,6 +25,11 @@ describe('Controller reducer @CSD-store', () => {
   });
 
   describe('@CSD-store', () => {
+    it('Should keep the same types of actions on each load', () => {
+      expect(updateCSDAction.TYPE).toBe('@CSD-store/UPDATE');
+      expect(ctrl.action.updateCtrl.TYPE).toBe(`@CSD-store/UPDATE/${ctrl.id}`);
+    });
+
     it('Should say once that the reducer is not connected under the "path"', () => {
       jest.isolateModules(() => {
         const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
