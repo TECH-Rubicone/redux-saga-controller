@@ -48,7 +48,7 @@ Reference: https://redux-saga-controller.js.org/llms-full.txt
 | Writes a reducer and action types for a feature | The controller already has them, use `updateCtrl` and `clearCtrl` |
 | Calls `dispatch(actions.load())` in a component | `actions.load()`, the actions from the hooks are already wrapped |
 | Calls `useController` in several components for one controller | `useController` in one, `useControllerData` and `useControllerActions` in others |
-| Forgets `prefix` or copies it from another controller | A unique `prefix` for each controller |
+| Copies `prefix` from another controller | A unique `prefix` for each controller |
 | Updates a nested field with `updateCtrl({ data: { age: 31 } })` | Pass the whole nested object, `updateCtrl` merges only the first level |
 | Builds the action type as a string | `controller.action.name.TYPE` |
 

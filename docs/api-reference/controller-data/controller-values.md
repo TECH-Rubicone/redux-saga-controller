@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 |Name   | Type            | Description                                                                | Default value | 
 |:------| :-------------- | :------------------------------------------------------------------------- | :------------ | 
-|id     | `string`        | Key of the controller in the redux state, built as `<prefix>-state`. Readonly. |'c-state'  |
+|id     | `string`        | Key of the controller in the redux state, built as `<prefix>-state`. Readonly. | generated |
 |action | `object`        | The `object` with default action creators (`updateCtrl`, `clearCtrl`) and your action creators. | - |
 |select | `function`      | Selector to get state of a particular controller.                          | -             |
 

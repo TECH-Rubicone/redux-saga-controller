@@ -1,6 +1,6 @@
 
 
-import { Controller, ActionCreator, prepareController, Subscriber } from '../src';
+import { Controller, ActionCreator, prepareController, create, Subscriber } from '../src';
 import { ERROR, SECRET, forceCast } from '../src/constant';
 
 // configure
@@ -53,6 +53,13 @@ describe('Controller preparing', () => {
     expect(ctrl2.id).not.toContain(prefix);
     expect(typeof ctrl2.id === 'string').toBeTruthy();
     expect(ctrl1.id).not.toEqual(ctrl2.id);
+  });
+
+  it('unique controller "id" without prefix using "create"', () => {
+    const ctrl1 = create({ actions: actionsInfo, subscriber, initial });
+    const ctrl2 = create({ actions: actionsInfo, subscriber, initial });
+    expect(ctrl1.id).not.toEqual(ctrl2.id);
+    expect(create({ actions: actionsInfo, subscriber, initial, prefix }).id).toEqual(`${prefix}-state`);
   });
 
   it('should generate action creators', () => {
