@@ -19,6 +19,8 @@ import TabItem from '@theme/TabItem';
 Without a `prefix` each controller gets a generated unique one. It is different on each load of the page, and on the server and in the browser.
 Set your own `prefix` when the state is hydrated or persisted, and to get readable action types in redux devtools.
 
+Two controllers with the same `prefix` share data and actions. When both are connected at the same time, the console has an error `Two controllers with the same prefix are connected at the same time`.
+
 :::
 
 ### Example action.

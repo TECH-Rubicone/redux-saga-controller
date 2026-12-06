@@ -6,10 +6,19 @@ import { ERROR, SECRET } from './constant';
 import { type Action, updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
 import { type Controller, getControllerSubscriber, getControllerChannel } from './prepare';
 
+// NOTE connected controllers by id, to say about two controllers with the same prefix
+const connected = new Map<string, unknown>();
+
 export function * subscribeSaga<Actions, Initial> ({
   payload: controller
 }: { payload: Controller<Actions, Initial> }) {
   const id = controller.id;
+  // NOTE only at the same time, one by one they do no harm (for example a hot reload makes a new controller)
+  if (connected.has(id) && connected.get(id) !== controller) {
+    // NOTE no throwing error to avoid breakdown
+    console.error(new Error(ERROR.SAGA_PREFIX_DUPLICATION(id)));
+  }
+  connected.set(id, controller);
   const subscriber = getControllerSubscriber(controller);
   if (getControllerChannel(controller)) {
     // NOTE no throwing error to avoid breakdown
@@ -41,6 +50,7 @@ export function * unsubscribeSaga<Actions, Initial> ({
   payload: controller
 }: { payload: Controller<Actions, Initial> }) {
   const id = controller.id;
+  if (connected.get(id) === controller) { connected.delete(id); }
   // NOTE store mark in to redux to provide correct watching of changes
   yield put(updateCSDMetaAction({ id, data: { connected: false } }));
   // NOTE important thing to prevent cancellation of subscribers channel

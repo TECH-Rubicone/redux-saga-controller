@@ -36,5 +36,6 @@ export const ERROR = {
   PREPARE_ACTIONS_REQUIRED: () => 'redux-saga-controller:\n "Actions" is required and should be a plain object (first argument)',
   PREPARE_INITIAL_REQUIRED: () => 'redux-saga-controller:\n "Initial" is required and should be a plain object (third argument)',
   PREPARE_SUBSCRIBER_REQUIRED: () => 'redux-saga-controller:\n "Subscriber" is required and should be a saga generator (second argument)',
+  SAGA_PREFIX_DUPLICATION: (id:string) => `redux-saga-controller:\n Two controllers with the same prefix are connected at the same time for "${id}" => they share data and actions`,
   SAGA_SUBSCRIBE_DUPLICATION: (id:string) => `redux-saga-controller:\n Duplicate of controller subscription detected for "${id}" => subscription reassigned`,
 };
