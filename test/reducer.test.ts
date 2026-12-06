@@ -25,6 +25,20 @@ describe('Controller reducer @CSD-store', () => {
   });
 
   describe('@CSD-store', () => {
+    it('Should say once that the reducer is not connected under the "path"', () => {
+      jest.isolateModules(() => {
+        const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
+        // NOTE a fresh copy of the module, the message is said once for a copy
+        const fresh: typeof import('../src/reducer') = jest.requireActual('../src/reducer');
+        const wrong = { other: {} } as never;
+        expect(fresh.createSelectorIsConnected(ctrl.id)(wrong)).toBe(false);
+        expect(fresh.createSelectorIsConnected(ctrl.id)(wrong)).toBe(false);
+        expect(error).toHaveBeenCalledTimes(1);
+        expect(String(error.mock.calls[0][0])).toContain('"reducer" is not found');
+        error.mockRestore();
+      });
+    });
+
     it('Should care "isConnected"', () => {
       const select = createSelectorIsConnected(ctrl.id);
       expect(store.select(select)).toEqual(false);

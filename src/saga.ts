@@ -54,7 +54,11 @@ export function * unsubscribeSaga<Actions, Initial> ({
 }
 
 export type Subscriber = () => IterableIterator<unknown>;
+// NOTE to say about forgotten "sagas", it is known only within one loaded copy of the library
+let isStarted = false;
+export const isSagasStarted = (): boolean => isStarted;
 export function * sagas () {
+  isStarted = true;
   yield takeEvery<Action<Controller>>(subscribeAction.TYPE, subscribeSaga);
   yield takeEvery<Action<Controller>>(unsubscribeAction.TYPE, unsubscribeSaga);
 }

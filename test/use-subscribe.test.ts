@@ -27,6 +27,16 @@ describe('Controller "useSubscribe"', () => {
     expect(useSubscribe).toBeInstanceOf(Function);
   });
 
+  it('should say once that "sagas" are not run', () => {
+    // NOTE this file never runs "sagas" of the package
+    const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
+    renderHook(() => useSubscribe(ctrl)).unmount();
+    renderHook(() => useSubscribe(ctrl)).unmount();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0][0])).toContain('"sagas" are not run');
+    error.mockRestore();
+  });
+
   it('should subscribe/unsubscribe CSD sagas', () => {
     mockDispatch.mockClear();
     // NOTE fuck typescript - because jest was mock the "react-redux" here
