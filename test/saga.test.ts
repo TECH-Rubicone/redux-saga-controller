@@ -144,8 +144,8 @@ describe('Controller subscription', () => {
     store.dispatch(unsubscribeAction(late));
     store.dispatch(removeCSDAction({ id: late.id }));
 
-    expect(store.getState()[path][late.id]).toBeNull();
-    expect(store.getState()[path]['@meta'][late.id]).toBeNull();
+    expect(store.getState()[path]).not.toHaveProperty(late.id);
+    expect(store.getState()[path]['@meta']).not.toHaveProperty(late.id);
   });
 
   it('should UNSUBSCRIBE controller', () => {
