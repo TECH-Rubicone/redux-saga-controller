@@ -6,31 +6,35 @@ import { ERROR, SECRET } from './constant';
 import { type Action, updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
 import { type Controller, getControllerSubscriber, getControllerChannel } from './prepare';
 
-// NOTE connected controllers by id, to say about two controllers with the same prefix
-const connected = new Map<string, unknown>();
+// NOTE running subscribers of connected controllers, each run of "sagas" has its own, so each store has its own
+export type Tasks = Map<{ id: string }, Task>;
 
-export function * subscribeSaga<Actions, Initial> ({
+export function * subscribeSaga<Actions, Initial> (tasks: Tasks, {
   payload: controller
-}: { payload: Controller<Actions, Initial> }) {
+}: Action<Controller<Actions, Initial>>) {
   const id = controller.id;
-  // NOTE only at the same time, one by one they do no harm (for example a hot reload makes a new controller)
-  if (connected.has(id) && connected.get(id) !== controller) {
-    // NOTE no throwing error to avoid breakdown
-    console.error(new Error(ERROR.SAGA_PREFIX_DUPLICATION(id)));
-  }
-  connected.set(id, controller);
   const subscriber = getControllerSubscriber(controller);
-  if (getControllerChannel(controller)) {
+  if (tasks.has(controller)) {
     // NOTE no throwing error to avoid breakdown
     const error = new Error(ERROR.SAGA_SUBSCRIBE_DUPLICATION(id));
     console.error(error);
     // NOTE unsubscribe channel in order to store last of them
-    yield call(unsubscribeSaga, unsubscribeAction(controller));
+    yield call(unsubscribeSaga, tasks, unsubscribeAction(controller));
+  }
+  // NOTE only at the same time, one by one they do no harm (for example a hot reload makes a new controller)
+  for (const other of tasks.keys()) {
+    if (other !== controller && other.id === id) {
+      // NOTE no throwing error to avoid breakdown
+      console.error(new Error(ERROR.SAGA_PREFIX_DUPLICATION(id)));
+      break;
+    }
   }
   // NOTE detached, an error of one subscriber should not stop subscriptions of all controllers
   const channel: Task = yield spawn(subscriber);
   // NOTE subscriber is dead from the start, the error itself is already reported by saga middleware
   if (channel.error() !== void(0)) { return; }
+  tasks.set(controller, channel);
+  // NOTE only for "getControllerChannel", it is the last started one
   controller[SECRET].channel = channel;
   // NOTE store mark in to redux to provide correct watching of changes
   yield put(updateCSDMetaAction({ id, data: { connected: true } }));
@@ -39,24 +43,25 @@ export function * subscribeSaga<Actions, Initial> ({
     yield join(channel);
   } catch {
     // NOTE subscriber is dead, the error itself is already reported by saga middleware
-    if (getControllerChannel(controller) === channel) {
-      controller[SECRET].channel = void(0);
+    if (tasks.get(controller) === channel) {
+      tasks.delete(controller);
+      if (getControllerChannel(controller) === channel) { controller[SECRET].channel = void(0); }
       yield put(updateCSDMetaAction({ id, data: { connected: false } }));
     }
   }
 }
 
-export function * unsubscribeSaga<Actions, Initial> ({
+export function * unsubscribeSaga<Actions, Initial> (tasks: Tasks, {
   payload: controller
-}: { payload: Controller<Actions, Initial> }) {
+}: Action<Controller<Actions, Initial>>) {
   const id = controller.id;
-  if (connected.get(id) === controller) { connected.delete(id); }
   // NOTE store mark in to redux to provide correct watching of changes
   yield put(updateCSDMetaAction({ id, data: { connected: false } }));
   // NOTE important thing to prevent cancellation of subscribers channel
-  const channel = getControllerChannel(controller);
+  const channel = tasks.get(controller);
   // NOTE delete channel from controller
-  controller[SECRET].channel = void(0);
+  tasks.delete(controller);
+  if (getControllerChannel(controller) === channel) { controller[SECRET].channel = void(0); }
   // NOTE unsubscribe channel
   if (channel) {
     yield cancel(channel);
@@ -69,6 +74,7 @@ let isStarted = false;
 export const isSagasStarted = (): boolean => isStarted;
 export function * sagas () {
   isStarted = true;
-  yield takeEvery<Action<Controller>>(subscribeAction.TYPE, subscribeSaga);
-  yield takeEvery<Action<Controller>>(unsubscribeAction.TYPE, unsubscribeSaga);
+  const tasks: Tasks = new Map();
+  yield takeEvery(subscribeAction.TYPE, subscribeSaga, tasks);
+  yield takeEvery(unsubscribeAction.TYPE, unsubscribeSaga, tasks);
 }
