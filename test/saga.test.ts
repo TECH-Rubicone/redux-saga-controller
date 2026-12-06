@@ -8,7 +8,8 @@ import { SECRET } from '../src/constant';
 import { Controller, ActionCreator, prepareController, reducer, path } from '../src';
 import { sagas, subscribeSaga, unsubscribeSaga } from '../src/saga';
 import { createSelectorIsConnected } from '../src/reducer';
-import { subscribeAction, unsubscribeAction, updateCSDMetaAction } from '../src/actions';
+import { take, put } from 'redux-saga/effects';
+import { subscribeAction, unsubscribeAction, updateCSDMetaAction, createCSDAction, removeCSDAction } from '../src/actions';
 
 // configure
 const ctrl: Controller<Record<string, ActionCreator<unknown>>> = prepareController(
@@ -117,6 +118,27 @@ describe('Controller subscription', () => {
     expect(createSelectorIsConnected(broken.id)(store.getState())).toBe(false);
     expect(seen).not.toContain(true);
     expect(createSelectorIsConnected(healthy.id)(store.getState())).toBe(true);
+  });
+
+  it('should not leave data written by a cancelled subscriber', () => {
+    const saga = createSagaMiddleware();
+    const store = createStore(combineReducers({ [path]: reducer }), applyMiddleware(saga));
+    saga.run(sagas);
+    const late: Controller<Record<string, ActionCreator<unknown>>, { loading: boolean }> = prepareController({}, function * () {
+      try {
+        yield take('never');
+      } finally {
+        yield put(late.action.updateCtrl({ loading: false }));
+      }
+    }, { loading: true }, 'late');
+    // NOTE the same order as "useSubscribe" has on unmount
+    store.dispatch(createCSDAction({ id: late.id, data: { loading: true } }));
+    store.dispatch(subscribeAction(late));
+    store.dispatch(unsubscribeAction(late));
+    store.dispatch(removeCSDAction({ id: late.id }));
+
+    expect(store.getState()[path][late.id]).toBeNull();
+    expect(store.getState()[path]['@meta'][late.id]).toBeNull();
   });
 
   it('should UNSUBSCRIBE controller', () => {

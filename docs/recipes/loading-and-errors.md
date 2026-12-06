@@ -70,7 +70,9 @@ export function User ({ id }) {
 
 It is tempting to hide the loader in `finally`. Do not update the controller there without a check.
 
-When the component is unmounted during the request, the saga is cancelled and `finally` still runs. At this moment the data of the controller is already removed, and `updateCtrl` will write a piece of old data back to the redux state.
+A saga can be cancelled during the request, for example by `takeLatest` when a new action comes. `finally` of the cancelled saga still runs, and `updateCtrl` there will hide the loader of the new request.
+
+On unmount it does no harm: the saga is stopped first and the data of the controller is removed after it.
 
 If you need `finally`, check the cancellation first:
 
