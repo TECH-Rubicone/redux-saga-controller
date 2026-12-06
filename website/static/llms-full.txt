@@ -16,6 +16,7 @@ import createController, {      // default export, positional form of "create"
   create,                       // create({ prefix, actions, initial, subscriber })
   reducer, sagas, path,         // store setup, path === 'controller'
   extraReducers,                // handlers for foreign actions, for example HYDRATE
+  subscribeAction, unsubscribeAction, // internal actions, their TYPE is needed for Redux Toolkit setup
   useController,                // connect + data + actions
   useControllerData,            // only read data
   useControllerActions,         // only actions
@@ -40,6 +41,23 @@ export default store;
 
 - The reducer MUST be mounted under the key `path`.
 - `sagas` MUST be run, otherwise sagas of controllers never start.
+
+With Redux Toolkit the subscribe actions MUST be ignored by the serializable check, their payload is the controller itself:
+
+```js
+import createSagaMiddleware from 'redux-saga';
+import { configureStore } from '@reduxjs/toolkit';
+import { reducer, sagas, path, subscribeAction, unsubscribeAction } from 'redux-saga-controller';
+
+const saga = createSagaMiddleware();
+const store = configureStore({
+  reducer: { [path]: reducer },
+  middleware: getDefaultMiddleware => getDefaultMiddleware({
+    serializableCheck: { ignoredActions: [subscribeAction.TYPE, unsubscribeAction.TYPE] },
+  }).concat(saga),
+});
+saga.run(sagas);
+```
 
 ## Controller
 

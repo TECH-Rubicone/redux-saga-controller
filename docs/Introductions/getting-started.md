@@ -61,6 +61,35 @@ Two things are important here:
 
 Do not forget to wrap your application with `Provider` from `react-redux`, as for any redux application.
 
+### With Redux Toolkit
+
+`configureStore` works as well. Add the saga middleware and tell the serializable check to skip two actions of the package:
+
+```js
+import createSagaMiddleware from 'redux-saga';
+import { configureStore } from '@reduxjs/toolkit';
+import { reducer, sagas, path, subscribeAction, unsubscribeAction } from 'redux-saga-controller';
+
+const saga = createSagaMiddleware();
+
+const store = configureStore({
+  reducer: {
+    [path]: reducer,
+    // NOTE whatever what you may need
+  },
+  middleware: getDefaultMiddleware => getDefaultMiddleware({
+    // NOTE the controller itself is the payload of these actions, it is not serializable
+    serializableCheck: { ignoredActions: [subscribeAction.TYPE, unsubscribeAction.TYPE] },
+  }).concat(saga),
+});
+
+saga.run(sagas);
+
+export default store;
+```
+
+Without `ignoredActions` the application works, but Redux Toolkit writes a warning "A non-serializable value was detected in an action" to the console each time a controller is connected or disconnected.
+
 ## Step 2: Prepare controller annotation
 
 Create a controller in a separate file. You describe four things:
