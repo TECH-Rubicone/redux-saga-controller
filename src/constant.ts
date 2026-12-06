@@ -25,8 +25,8 @@ export const PATH = {
 } as const;
 
 export const PREFIX = {
-  SAGA: `@CSD-action-${hash()}/`,
-  REDUCER: `@CSD-store-${hash()}/`,
+  SAGA: '@CSD-action/',
+  REDUCER: '@CSD-store/',
 };
 
 export const ERROR = {
