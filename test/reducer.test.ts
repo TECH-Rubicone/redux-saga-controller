@@ -117,6 +117,13 @@ describe('Controller reducer @CSD-store', () => {
   });
 
   describe('extra reducers', () => {
+    it('Should ignore action types named as methods of object', () => {
+      const state = reducer(undefined, { type: 'init' });
+      for (const type of ['toString', 'valueOf', 'constructor', 'hasOwnProperty']) {
+        expect(reducer(state, { type })).toBe(state);
+      }
+    });
+
     it('Should validate entry', () => {
       expect(() => extraReducers('' as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
       expect(() => extraReducers([] as never)).toThrow(new Error(ERROR.EXTRA_REDUCER_VALIDATION()));
