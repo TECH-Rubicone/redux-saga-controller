@@ -83,7 +83,7 @@ function * initializeSaga ({ type, payload } : Act<InitializePayload>) {
   const data = {
     age: 30,
     name: '',
-    the: 'initail',
+    the: 'initial',
     request: 'data',
   };
   yield put(controller.action.updateCtrl({ data }));
