@@ -2,14 +2,14 @@
 import { useSelector } from 'react-redux';
 import { renderHook, act } from '@testing-library/react';
 
-import { SECRET, forceCast } from '../src/constant';
+import { SECRET } from '../src/constant';
 import { Controller, ActionCreator, prepareController } from '../src';
 import { createSelectorIsConnected } from '../src/reducer';
 import { useSubscribe, useReducerSubscribe } from '../src/use-subscribe';
 import { createCSDAction, removeCSDAction, subscribeAction, unsubscribeAction } from '../src/actions';
 
 // configure
-const mockedUseSelector = forceCast<jest.MockedFunction<typeof useSelector>>(useSelector).mockClear();
+const mockedUseSelector = jest.mocked(useSelector).mockClear();
 const mockDispatch = jest.fn().mockImplementation(a => a);
 jest.mock('react-redux', () => ({
   useDispatch: () => mockDispatch,

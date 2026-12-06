@@ -2,8 +2,8 @@
 import { Task } from 'redux-saga';
 import { spawn, takeEvery, cancel, put, call, join } from 'redux-saga/effects';
 
-import { ERROR, SECRET, forceCast } from './constant';
-import { updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
+import { ERROR, SECRET } from './constant';
+import { type Action, updateCSDMetaAction, subscribeAction, unsubscribeAction } from './actions';
 import { Controller, getControllerSubscriber, getControllerChannel } from './prepare';
 
 export function * subscribeSaga<Actions, Initial> ({
@@ -54,9 +54,7 @@ export function * unsubscribeSaga<Actions, Initial> ({
 }
 
 export type Subscriber = () => IterableIterator<unknown>;
-// NOTE fix saga types overload fatal error
-type SagaWatcher = (any: unknown) => unknown;
 export function * sagas () {
-  yield takeEvery(subscribeAction.TYPE, forceCast<SagaWatcher>(subscribeSaga));
-  yield takeEvery(unsubscribeAction.TYPE, forceCast<SagaWatcher>(unsubscribeSaga));
+  yield takeEvery<Action<Controller>>(subscribeAction.TYPE, subscribeSaga);
+  yield takeEvery<Action<Controller>>(unsubscribeAction.TYPE, unsubscribeSaga);
 }

@@ -1,7 +1,7 @@
 
 
 import { Controller, ActionCreator, prepareController, create, Subscriber } from '../src';
-import { ERROR, SECRET, forceCast } from '../src/constant';
+import { ERROR, SECRET } from '../src/constant';
 
 // configure
 const prefix = 'test';
@@ -35,9 +35,9 @@ const schemaShape = {
 describe('Controller preparing', () => {
 
   it('should check "CtrlOptions"', () => {
-    const notSubscriber = forceCast<Subscriber>(undefined);
-    const notInitial = forceCast<Initial>(undefined);
-    const notActions = forceCast<Actions>(undefined);
+    const notSubscriber = undefined as unknown as Subscriber;
+    const notInitial = undefined as unknown as Initial;
+    const notActions = undefined as unknown as Actions;
     expect(() => prepareController(actionsInfo, subscriber, initial, prefix)).not.toThrow();
     expect(() => prepareController(actionsInfo, subscriber, initial)).not.toThrow();
     expect(() => prepareController(actionsInfo, subscriber, notInitial)).toThrow(new Error(ERROR.PREPARE_INITIAL_REQUIRED()));
@@ -64,16 +64,16 @@ describe('Controller preparing', () => {
 
   it('selector should return the same object for the same data', () => {
     const ctrl = create<unknown, Initial>({ actions: actionsInfo, subscriber, initial, prefix });
-    const empty = forceCast<Parameters<typeof ctrl.select>[0]>({});
+    const empty = {} as Parameters<typeof ctrl.select>[0];
     expect(ctrl.select(empty)).toEqual(initial);
     expect(ctrl.select(empty)).toBe(ctrl.select(empty));
 
     const data = { test: !initial.test };
-    const state = forceCast<typeof empty>({ controller: { [ctrl.id]: data } });
+    const state = { controller: { [ctrl.id]: data } } as unknown as typeof empty;
     expect(ctrl.select(state)).toEqual(data);
     expect(ctrl.select(state)).toBe(ctrl.select(state));
     // NOTE new data of controller, new result
-    const next = forceCast<typeof empty>({ controller: { [ctrl.id]: { ...data } } });
+    const next = { controller: { [ctrl.id]: { ...data } } } as unknown as typeof empty;
     expect(ctrl.select(next)).not.toBe(ctrl.select(state));
   });
 
