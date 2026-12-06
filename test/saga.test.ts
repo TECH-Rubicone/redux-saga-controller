@@ -148,6 +148,32 @@ describe('Controller subscription', () => {
     expect(store.getState()[path]['@meta']).not.toHaveProperty(late.id);
   });
 
+  it('should say about two controllers with the same prefix connected at the same time', () => {
+    const error = jest.spyOn(console, 'error').mockImplementation(() => void(0));
+    const saga = createSagaMiddleware();
+    const store = configureStore({
+      reducer: { [path]: reducer },
+      middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck }).concat(saga),
+    });
+    saga.run(sagas);
+    const first = prepareController({}, function * () { yield take('never'); }, {}, 'same');
+    const second = prepareController({}, function * () { yield take('never'); }, {}, 'same');
+
+    // NOTE one by one is fine
+    store.dispatch(subscribeAction(first));
+    store.dispatch(unsubscribeAction(first));
+    store.dispatch(subscribeAction(second));
+    expect(error).not.toHaveBeenCalled();
+
+    store.dispatch(subscribeAction(first));
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0][0])).toContain('Two controllers with the same prefix');
+
+    store.dispatch(unsubscribeAction(first));
+    store.dispatch(unsubscribeAction(second));
+    error.mockRestore();
+  });
+
   it('should UNSUBSCRIBE controller', () => {
     // NOTE lets assume the channel there
     const channel = ctrl[SECRET].channel = createMockTask();
