@@ -39,7 +39,7 @@ const [state, actions, isControllerConnected] = useController(controller);
 |:------------------------|:-------------------------------------------------------------------|
 | `state`                 | Actual data of the controller from the redux state.                |
 | `actions`               | Action creators of the controller already wrapped with `dispatch`. |
-| `isControllerConnected` | `true` when the saga of the controller is subscribed.              |
+| `isControllerConnected` | `true` while the saga of the controller is subscribed, `false` again if the saga stops with an error. |
 
 ## Example
 

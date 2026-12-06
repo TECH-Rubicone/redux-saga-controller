@@ -145,6 +145,10 @@ return isControllerConnected ? <Child /> : null;
 
 Each controller needs its own `prefix`. With `create` all controllers without a prefix get the same default one and share the data. See [Controller data](/docs/api-reference/controller-data/data).
 
+### The saga of the controller throws an error
+
+An error which is not caught inside the `subscriber` stops the saga of this controller only, other controllers keep working. The error is reported by the saga middleware, and `isControllerConnected` becomes `false`. The controller starts again when its component is mounted again. Catch errors inside the saga, see [Loading and errors](/docs/recipes/loading-and-errors).
+
 ### The same controller is connected twice
 
 One controller can be connected only in one place at the same time. If two mounted components call `useController` with the same controller, you will see an error in the console, and the data will be removed and the saga stopped when the first of them is unmounted.

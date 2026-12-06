@@ -155,7 +155,8 @@ function * initializeSaga ({ payload }: Act<{ id: number }>) {
 8. The state of a controller is removed on unmount. If data should live longer, connect the controller in a component which stays mounted (a layout).
 9. Do not update a controller in `finally` of a saga without `if (!(yield cancelled()))`. After unmount the saga is cancelled, `finally` still runs and `updateCtrl` writes a piece of old data back to the redux state.
 10. `initial` must be a plain object, `subscriber` must be a function, `actions` must be an array of strings or a plain object. Otherwise `create` throws.
-11. Do not read `state.controller[...]` by hand. Use `controller.select` or the hooks.
+11. Catch errors inside the `subscriber`. An uncaught error stops the saga of this controller only, the saga middleware reports it and `isConnected` becomes `false` until the component is mounted again.
+12. Do not read `state.controller[...]` by hand. Use `controller.select` or the hooks.
 
 ## Patterns
 
