@@ -14,7 +14,12 @@ export const useActions = <Actions, Initial>(controller: Controller<Actions, Ini
     const creators = actions as Record<string, ActionCreator<unknown>>;
     const wrappedActions: Record<string, unknown> = {};
     for (const name in creators) {
-      wrappedActions[name] = (payload?: unknown) => dispatch(creators[name](payload));
+      const creator = creators[name];
+      // NOTE keep "TYPE" and "toString" of the action creator, the types promise them
+      wrappedActions[name] = Object.assign(
+        (payload?: unknown) => dispatch(creator(payload)),
+        { toString: creator.toString, TYPE: creator.TYPE }
+      );
     }
     return wrappedActions as Actions;
   }, [actions, dispatch]);

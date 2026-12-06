@@ -30,6 +30,15 @@ describe('Controller "useActions"', () => {
     }
   });
 
+  it('should keep "TYPE" and "toString" of each action, the default ones too', () => {
+    const { result } = renderHook(() => useActions(ctrl));
+    for (const actionName in ctrl.action) {
+      expect(typeof result.current[actionName].TYPE).toBe('string');
+      expect(result.current[actionName].TYPE).toBe(ctrl.action[actionName].TYPE);
+      expect(String(result.current[actionName])).toBe(ctrl.action[actionName].TYPE);
+    }
+  });
+
   it('should fire custom "actions" using right schema', () => {
     const { result } = renderHook(() => useActions(ctrl));
     Object.keys(actionsAnnotation).map((actionName, index) => {
