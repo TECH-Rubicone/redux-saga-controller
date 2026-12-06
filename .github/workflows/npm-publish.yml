@@ -6,9 +6,11 @@ on:
     # NOTE each merge to master, the package is published only when "version" of package.json is not on npm yet
     branches: [master]
 
-# NOTE to create the tag and the GitHub release
+# NOTE "contents" to create the tag and the GitHub release
+# "id-token" for the trusted publishing of npm, the workflow proves itself to npm and no token is stored
 permissions:
   contents: write
+  id-token: write
 
 # NOTE two merges one after another should not publish at the same time
 concurrency: npm-publish
@@ -43,9 +45,6 @@ jobs:
       - name: Publish to npm
         if: steps.version.outputs.publish == 'true'
         run: npm publish
-        env:
-          # Use a token to publish to NPM. See below for how to set it up
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
       # NOTE the tag and the release of the version, skipped when the release already exists
       # no "if" here: a run which published but failed to create the release fixes itself on the next run
       - name: Create GitHub release
