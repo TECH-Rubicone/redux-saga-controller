@@ -62,6 +62,21 @@ describe('Controller preparing', () => {
     expect(create({ actions: actionsInfo, subscriber, initial, prefix }).id).toEqual(`${prefix}-state`);
   });
 
+  it('selector should return the same object for the same data', () => {
+    const ctrl = create<unknown, Initial>({ actions: actionsInfo, subscriber, initial, prefix });
+    const empty = forceCast<Parameters<typeof ctrl.select>[0]>({});
+    expect(ctrl.select(empty)).toEqual(initial);
+    expect(ctrl.select(empty)).toBe(ctrl.select(empty));
+
+    const data = { test: !initial.test };
+    const state = forceCast<typeof empty>({ controller: { [ctrl.id]: data } });
+    expect(ctrl.select(state)).toEqual(data);
+    expect(ctrl.select(state)).toBe(ctrl.select(state));
+    // NOTE new data of controller, new result
+    const next = forceCast<typeof empty>({ controller: { [ctrl.id]: { ...data } } });
+    expect(ctrl.select(next)).not.toBe(ctrl.select(state));
+  });
+
   it('should generate action creators', () => {
     const testCtrl = prepareController(actionsInfo, subscriber, initial);
     expect(testCtrl).toEqual(
