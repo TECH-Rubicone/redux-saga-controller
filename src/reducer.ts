@@ -61,9 +61,13 @@ export const reducer: Reducer = (state: State = initial, action: UnknownAction) 
 
   switch (baseType) {
     default: return state;
-    case removeCSDAction.TYPE:
+    case removeCSDAction.TYPE: {
       // NOTE remove dynamic reducer and it meta information
-      return { ...state, [id]: null, [PATH.META]: { ...meta, [id]: null } };
+      const next: State = { ...state, [PATH.META]: { ...meta } };
+      delete next[id];
+      delete next[PATH.META][id];
+      return next;
+    }
     case clearCSDAction.TYPE:
       // NOTE bring dynamic reducer initial state
       return { ...state, [id]: { ...data } };

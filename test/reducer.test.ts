@@ -83,9 +83,8 @@ describe('Controller reducer @CSD-store', () => {
     it('clear store data', () => {
       store.dispatch(removeCSDAction({ id: ctrl.id }));
       // NOTE updated data
-      expect(store.select((state: any) => state[path][ctrl.id])).toEqual(
-        null
-      );
+      expect(store.select((state: any) => state[path])).not.toHaveProperty(ctrl.id);
+      expect(store.select((state: any) => state[path]['@meta'])).not.toHaveProperty(ctrl.id);
     });
     it('Should inherit store data on create', () => {
       const update = { some: 'data', test: false };
