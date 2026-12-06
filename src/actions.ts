@@ -26,9 +26,9 @@ export const clearCSDAction: CtrlActionCreator<{ id: string, data?: unknown }> =
 export function createClearCtrl<Initial> (
   id: string,
   data: Initial
-): { (): Action<{ id: string, data: Initial }> } {
+): { (): Action<{ id: string, data: Initial }>; toString(): string; TYPE: string; } {
   const clear = createAction<{ id: string, data: Initial }>(clearCSDAction.TYPE);
-  return () => clear({ id, data });
+  return Object.assign(() => clear({ id, data }), { toString: clear.toString, TYPE: clear.TYPE });
 }
 // const clear = createClearCtrl('q', { test: '2', wau: 2 });
 // clear().payload.data.wau;
@@ -38,9 +38,9 @@ export const updateCSDAction: CtrlActionCreator<{ id: string, data: unknown }> =
 // updateCSDAction.TYPE
 export function createUpdateCtrl<Initial> (
   id: string
-): { (data: Partial<Initial>): Action<{ id: string, data: Partial<Initial> }> } {
+): { (data: Partial<Initial>): Action<{ id: string, data: Partial<Initial> }>; toString(): string; TYPE: string; } {
   const update = createAction<{ id: string, data: Partial<Initial> }>(updateCSDAction.TYPE);
-  return data => update({ id, data });
+  return Object.assign((data: Partial<Initial>) => update({ id, data }), { toString: update.toString, TYPE: update.TYPE });
 }
 // const update = createUpdateCtrl<{ test: string, wau: number }>('q');
 // update({ test: '' }).payload.data.wau;
