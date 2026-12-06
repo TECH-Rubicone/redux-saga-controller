@@ -62,6 +62,16 @@ describe('Controller preparing', () => {
     expect(create({ actions: actionsInfo, subscriber, initial, prefix }).id).toEqual(`${prefix}-state`);
   });
 
+  it('system actions should have "TYPE" and "toString" as the others', () => {
+    const ctrl = create<Record<string, ActionCreator<unknown>>, Initial>({ actions: actionsInfo, subscriber, initial, prefix });
+    for (const name of ['updateCtrl', 'clearCtrl']) {
+      const action = ctrl.action[name];
+      expect(typeof action.TYPE).toBe('string');
+      expect(action.toString()).toBe(action.TYPE);
+      expect(action({}).type).toBe(action.TYPE);
+    }
+  });
+
   it('selector should return the same object for the same data', () => {
     const ctrl = create<unknown, Initial>({ actions: actionsInfo, subscriber, initial, prefix });
     const empty = {} as Parameters<typeof ctrl.select>[0];
